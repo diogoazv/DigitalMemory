@@ -79,13 +79,20 @@ def publicar():
 
         # Verifica se o ano e valido
         # O campo pode receber um número ou "outros"
-        if ano != "outros":
+        if ano == "outros":
+
+            # Se escolher "outros", salva None no lugar do ano
+            # O PostgreSQL vai armazenar esse valor como NULL
+            ano = None
+
+        else:
 
             try:
                 ano = int(ano)
 
             except ValueError:
                 return "Ano inválido!"
+
 
         # Pega o nome original do arquivo enviado
         nome_arquivo = foto.filename
