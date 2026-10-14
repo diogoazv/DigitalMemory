@@ -4,468 +4,502 @@
 
 {% block content %}
 
-    <main>
-        <div class="container">
-            <section class="section-hero">
+<main>
+    <div class="container">
+        <section class="section-hero">
 
-                <div class="hero">
+            <div class="hero">
 
-                    <div class="hero-text">
+                <div class="hero-text">
 
-                        <h1>
-                            <em>RIVERSUL</em>
-                            <span>através</span>
-                            <br>
-                            <span>de outros</span>
-                            <em>OLHOS.</em>
-                        </h1>
+                    <h1>
+                        <em>RIVERSUL</em>
+                        <span>através</span>
+                        <br>
+                        <span>de outros</span>
+                        <em>OLHOS.</em>
+                    </h1>
 
-                        <p>
-                            Descubra a cidade através das histórias e
-                            fotografias compartilhadas pela nossa comunidade
-                        </p>
+                    <p>
+                        Descubra a cidade através das histórias e
+                        fotografias compartilhadas pela nossa comunidade
+                    </p>
 
-                    </div>
+                </div>
 
-                    <div class="hero-fotos">
+                <div class="hero-fotos">
 
-                        <!-- Foto grande -->
-                        <div class="grupo-uma-foto">
+                    <!-- Foto grande -->
+                    <div class="grupo-uma-foto">
 
-                            <div class="fotos-inicial">
-                                <img src="{{ url_for('static', filename='assets/image/Hero-section/DigitalMemory_inicial1.jpg')}}" alt="Foto de Riversul">
-                            </div>
-
-                        </div>
-
-                        <!-- Duas fotos menores -->
-                        <div class="grupo-duas-fotos">
-
-                            <div class="fotos-inicial">
-                                <img src="{{ url_for('static', filename='assets/image/Hero-section/MemoryDigital_inicio2.jpg') }}" alt="Foto de Riversul">
-                            </div>
-
-                            <div class="fotos-inicial">
-                                <img src="{{ url_for('static', filename='assets/image/Hero-section/MemoryDigital_inicio3.JPG') }}" alt="Foto de Riversul">
-                            </div>
-
+                        <div class="fotos-inicial">
+                            <img src="{{ url_for('static', filename='assets/image/Hero-section/DigitalMemory_inicial1.jpg')}}"
+                                alt="Foto de Riversul">
                         </div>
 
                     </div>
 
-                    <!-- Botao -->
-                    <button class="botao">
+                    <!-- Duas fotos menores -->
+                    <div class="grupo-duas-fotos">
 
-                        <span class="botao-icone-wrapper">
+                        <div class="fotos-inicial">
+                            <img src="{{ url_for('static', filename='assets/image/Hero-section/MemoryDigital_inicio2.jpg') }}"
+                                alt="Foto de Riversul">
+                        </div>
 
-                            <i class="fa-solid fa-arrow-right-long botao-icone"></i>
+                        <div class="fotos-inicial">
+                            <img src="{{ url_for('static', filename='assets/image/Hero-section/MemoryDigital_inicio3.JPG') }}"
+                                alt="Foto de Riversul">
+                        </div>
 
-                            <i class="fa-solid fa-arrow-right-long botao-icone-secundario"></i>
+                    </div>
 
+                </div>
+
+                <!-- Botao -->
+                <button class="botao">
+
+                    <span class="botao-icone-wrapper">
+
+                        <i class="fa-solid fa-arrow-right-long botao-icone"></i>
+
+                        <i class="fa-solid fa-arrow-right-long botao-icone-secundario"></i>
+
+                    </span>
+
+                    Explore All
+
+                </button>
+
+            </div>
+
+        </section>
+
+        <section class="section-galeria">
+            <div class="hero-galeria">
+
+
+                <div class="grid-fotos">
+
+                    <div class="info-galeria">
+                        <div class="galeria-titulo-paragrafo">
+                            <h2>MEMÓRIAS ATRAVÉS DAS LENTES</h2>
+                            <p>Explore a coleção de fotos e histórias compartilhadas pela nossa comunidade.</p>
+                        </div>
+
+                        <div class="contador-galeria">
+                            <span id="galeria-atual"></span>
+                            <span>/</span>
+                            <span id="total-galerias"></span>
+                        </div>
+                    </div>
+
+                    <div class="card-fotos ">
+                        <div class="galeria-foto">
+                            <img src="{{ url_for('static', filename='assets/image/Galeria/galeria-card-1.JPG') }}"
+                                alt="Foto de Riversul">
+                        </div>
+                        <div class="card-info">
+                            <h2>Memórias de 2026</h2>
+                            <p>Descubra a cidade através das histórias e fotografias.</p>
+                        </div>
+
+                    </div>
+
+                    <div class="card-fotos">
+                        <div class="galeria-foto">
+                            <img src="{{ url_for('static', filename='assets/image/Galeria/galeria-card-2.JPG') }}"
+                                alt="Foto de Riversul">
+                        </div>
+                        <div class="card-info">
+                            <h2>Memórias de 2025</h2>
+                            <p>Reviva momentos e histórias que marcaram o ano através de fotografias.</p>
+                        </div>
+                    </div>
+
+                    <div class="card-fotos">
+                        <div class="galeria-foto">
+                            <img src="{{ url_for('static', filename='assets/image/Galeria/galeria-card-3.JPG') }}"
+                                alt="Foto de Riversul">
+                        </div>
+                        <div class="card-info">
+                            <h2>Memórias de 2024</h2>
+                            <p>Relembre lugares, pessoas e momentos registrados ao longo do ano.</p>
+                        </div>
+                    </div>
+
+                    <div class="card-fotos">
+                        <div class="galeria-foto">
+                            <img src="{{ url_for('static', filename='assets/image/Galeria/galeria-card-4.JPG') }}"
+                                alt="Foto de Riversul">
+                        </div>
+                        <div class="card-info">
+                            <h2>Memórias de 2023</h2>
+                            <p>Explore fotografias que preservam momentos especiais e lembranças de outros
+                                tempos.</p>
+                        </div>
+                    </div>
+
+                    <div class="card-fotos">
+                        <div class="galeria-foto">
+                            <img src="{{ url_for('static', filename='assets/image/Galeria/galeria-card-1.JPG') }}"
+                                alt="Foto de Riversul">
+                        </div>
+                        <div class="card-info">
+                            <h2>Memórias de 2022</h2>
+                            <p>Registros de um ano marcado por encontros, mudanças e novas lembranças.</p>
+                        </div>
+                    </div>
+
+                    <div class="card-fotos">
+                        <div class="galeria-foto">
+                            <img src="{{ url_for('static', filename='assets/image/Galeria/galeria-card-2.JPG') }}"
+                                alt="Foto de Riversul">
+                        </div>
+                        <div class="card-info">
+                            <h2>Memórias de 2021</h2>
+                            <p>Momentos que permanecem vivos através das imagens e das lembranças.</p>
+                        </div>
+                    </div>
+
+                    <div class="card-fotos">
+                        <div class="galeria-foto">
+                            <img src="{{ url_for('static', filename='assets/image/Galeria/galeria-card-3.JPG') }}"
+                                alt="Foto de Riversul">
+                        </div>
+                        <div class="card-info">
+                            <h2>Memórias de 2020</h2>
+                            <p>Um olhar sobre os momentos que fizeram parte de um ano inesquecível.</p>
+                        </div>
+                    </div>
+
+                    <div class="card-fotos">
+                        <div class="galeria-foto">
+                            <img src="{{ url_for('static', filename='assets/image/Galeria/galeria-card-4.JPG') }}"
+                                alt="Foto de Riversul">
+                        </div>
+                        <div class="card-info">
+                            <h2>Memórias de 2019</h2>
+                            <p>Fotografias que guardam histórias, encontros e momentos especiais.</p>
+                        </div>
+                    </div>
+
+                    <div class="card-fotos">
+                        <div class="galeria-foto">
+                            <img src="{{ url_for('static', filename='assets/image/Galeria/galeria-card-1.JPG') }}"
+                                alt="Foto de Riversul">
+                        </div>
+                        <div class="card-info">
+                            <h2>Memórias de 2018</h2>
+                            <p>Relembre cenas do cotidiano e histórias registradas naquele ano.</p>
+                        </div>
+                    </div>
+
+                    <div class="card-fotos">
+                        <div class="galeria-foto">
+                            <img src="{{ url_for('static', filename='assets/image/Galeria/galeria-card-2.JPG') }}"
+                                alt="Foto de Riversul">
+                        </div>
+                        <div class="card-info">
+                            <h2>Memórias de 2017</h2>
+                            <p>Registros de pessoas, lugares e momentos que merecem ser lembrados.</p>
+                        </div>
+                    </div>
+
+                    <div class="card-fotos">
+                        <div class="galeria-foto">
+                            <img src="{{ url_for('static', filename='assets/image/Galeria/galeria-card-3.JPG') }}"
+                                alt="Foto de Riversul">
+                        </div>
+                        <div class="card-info">
+                            <h2>Memórias de 2016</h2>
+                            <p>Uma coleção de lembranças que atravessaram o tempo através das lentes.</p>
+                        </div>
+                    </div>
+
+                    <div class="card-fotos">
+                        <div class="galeria-foto">
+                            <img src="{{ url_for('static', filename='assets/image/Galeria/galeria-card-4.JPG') }}"
+                                alt="Foto de Riversul">
+                        </div>
+                        <div class="card-info">
+                            <h2>Memórias de 2015</h2>
+                            <p>Histórias registradas em imagens para nunca serem esquecidas.</p>
+                        </div>
+                    </div>
+
+                    <div class="card-fotos">
+                        <div class="galeria-foto">
+                            <img src="{{ url_for('static', filename='assets/image/Galeria/galeria-card-1.JPG') }}"
+                                alt="Foto de Riversul">
+                        </div>
+                        <div class="card-info">
+                            <h2>Memórias de 2014</h2>
+                            <p>Fotografias que revelam um pouco da vida e das histórias daquele período.</p>
+                        </div>
+                    </div>
+
+                    <div class="card-fotos">
+                        <div class="galeria-foto">
+                            <img src="{{ url_for('static', filename='assets/image/Galeria/galeria-card-2.JPG') }}"
+                                alt="Foto de Riversul">
+                        </div>
+                        <div class="card-info">
+                            <h2>Memórias de 2013</h2>
+                            <p>Reviva momentos simples que se transformaram em grandes lembranças.</p>
+                        </div>
+                    </div>
+
+                    <div class="card-fotos">
+                        <div class="galeria-foto">
+                            <img src="{{ url_for('static', filename='assets/image/Galeria/galeria-card-3.JPG') }}"
+                                alt="Foto de Riversul">
+                        </div>
+                        <div class="card-info">
+                            <h2>Memórias de 2012</h2>
+                            <p>Registros de uma época que continua presente através das fotografias.</p>
+                        </div>
+                    </div>
+
+                    <div class="card-fotos">
+                        <div class="galeria-foto">
+                            <img src="{{ url_for('static', filename='assets/image/Galeria/galeria-card-4.JPG') }}"
+                                alt="Foto de Riversul">
+                        </div>
+                        <div class="card-info">
+                            <h2>Memórias de 2011</h2>
+                            <p>Histórias e momentos cotidianos preservados pelas lentes da comunidade.</p>
+                        </div>
+                    </div>
+
+                    <div class="card-fotos">
+                        <div class="galeria-foto">
+                            <img src="{{ url_for('static', filename='assets/image/Galeria/galeria-card-1.JPG') }}"
+                                alt="Foto de Riversul">
+                        </div>
+                        <div class="card-info">
+                            <h2>Memórias de 2010</h2>
+                            <p>Um registro de lugares e pessoas que fizeram parte daquela época.</p>
+                        </div>
+                    </div>
+
+                    <div class="card-fotos">
+                        <div class="galeria-foto">
+                            <img src="{{ url_for('static', filename='assets/image/Galeria/galeria-card-2.JPG') }}"
+                                alt="Foto de Riversul">
+                        </div>
+                        <div class="card-info">
+                            <h2>Memórias de 2009</h2>
+                            <p>Fotografias que preservam detalhes de uma cidade em constante transformação.</p>
+                        </div>
+                    </div>
+
+                    <div class="card-fotos">
+                        <div class="galeria-foto">
+                            <img src="{{ url_for('static', filename='assets/image/Galeria/galeria-card-3.JPG') }}"
+                                alt="Foto de Riversul">
+                        </div>
+                        <div class="card-info">
+                            <h2>Memórias de 2008</h2>
+                            <p>Relembre momentos, paisagens e histórias guardadas pelas fotografias.</p>
+                        </div>
+                    </div>
+
+                    <div class="card-fotos">
+                        <div class="galeria-foto">
+                            <img src="{{ url_for('static', filename='assets/image/Galeria/galeria-card-4.JPG') }}"
+                                alt="Foto de Riversul">
+                        </div>
+                        <div class="card-info">
+                            <h2>Memórias de 2007</h2>
+                            <p>Uma viagem pelas lembranças e pelos momentos que marcaram aquela época.</p>
+                        </div>
+                    </div>
+
+                    <div class="card-fotos">
+                        <div class="galeria-foto">
+                            <img src="{{ url_for('static', filename='assets/image/Galeria/galeria-card-1.JPG') }}"
+                                alt="Foto de Riversul">
+                        </div>
+                        <div class="card-info">
+                            <h2>Memórias de 2006</h2>
+                            <p>Registros que ajudam a contar a história da cidade através do tempo.</p>
+                        </div>
+                    </div>
+
+                    <div class="card-fotos">
+                        <div class="galeria-foto">
+                            <img src="{{ url_for('static', filename='assets/image/Galeria/galeria-card-2.JPG') }}"
+                                alt="Foto de Riversul">
+                        </div>
+                        <div class="card-info">
+                            <h2>Memórias de 2005</h2>
+                            <p>Momentos antigos que continuam vivos nas lembranças de quem os viveu.</p>
+                        </div>
+                    </div>
+
+                    <div class="card-fotos">
+                        <div class="galeria-foto">
+                            <img src="{{ url_for('static', filename='assets/image/Galeria/galeria-card-3.JPG') }}"
+                                alt="Foto de Riversul">
+                        </div>
+                        <div class="card-info">
+                            <h2>Memórias de 2004</h2>
+                            <p>Fotografias que revelam histórias e lembranças de uma época especial.</p>
+                        </div>
+                    </div>
+
+                    <div class="card-fotos">
+                        <div class="galeria-foto">
+                            <img src="{{ url_for('static', filename='assets/image/Galeria/galeria-card-4.JPG') }}"
+                                alt="Foto de Riversul">
+                        </div>
+                        <div class="card-info">
+                            <h2>Memórias de 2003</h2>
+                            <p>Uma coleção de registros que mantém vivas as memórias do passado.</p>
+                        </div>
+                    </div>
+
+                    <div class="card-fotos">
+                        <div class="galeria-foto">
+                            <img src="{{ url_for('static', filename='assets/image/Galeria/galeria-card-1.JPG') }}"
+                                alt="Foto de Riversul">
+                        </div>
+                        <div class="card-info">
+                            <h2>Memórias de 2002</h2>
+                            <p>Histórias antigas preservadas em fotografias para as próximas gerações.</p>
+                        </div>
+                    </div>
+
+                    <div class="card-fotos">
+                        <div class="galeria-foto">
+                            <img src="{{ url_for('static', filename='assets/image/Galeria/galeria-card-2.JPG') }}"
+                                alt="Foto de Riversul">
+                        </div>
+                        <div class="card-info">
+                            <h2>Memórias de 2001</h2>
+                            <p>Recordações de uma época guardadas através das lentes e da memória.</p>
+                        </div>
+                    </div>
+
+                    <div class="card-fotos">
+                        <div class="galeria-foto">
+                            <img src="{{ url_for('static', filename='assets/image/Galeria/galeria-card-3.JPG') }}"
+                                alt="Foto de Riversul">
+                        </div>
+                        <div class="card-info">
+                            <h2>Memórias de 2000</h2>
+                            <p>Um retrato do passado e das histórias que continuam fazendo parte da nossa
+                                memória.</p>
+                        </div>
+                    </div>
+
+                    <div class="card-fotos">
+                        <div class="galeria-foto">
+                            <img src="{{ url_for('static', filename='assets/image/Galeria/galeria-card-4.JPG') }}"
+                                alt="Foto de Riversul">
+                        </div>
+                        <div class="card-info">
+                            <h2>Memórias dos demais anos</h2>
+                            <p>Um retrato do passado e das histórias que continuam fazendo parte da nossa
+                                memória.</p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="ver-mais-galeria-container">
+                    <button class="btn-ver-mais" id="btn-ver-mais">
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </button>
+                    <button class="btn-ver-menos">
+                        <i class="fa-solid fa-chevron-up"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <section class="sobre" id="sobre">
+
+            <div class="sobre-container">
+
+                <!-- Lado esquerdo -->
+                <div class="sobre-conteudo">
+
+                    <div class="sobre-label">
+                        <span>SOBRE O PROJETO</span>
+                    </div>
+
+                    <h2>
+                        MEMÓRIAS<br>
+                        ATRAVÉS DAS<br>
+                        <em>LENTES.</em>
+                    </h2>
+
+                    <p class="sobre-intro">
+                        Algumas histórias não precisam ser contadas.
+                        Basta olhar para uma fotografia para lembrar.
+                    </p>
+
+                    <p class="sobre-texto">
+                        Este projeto nasceu com o propósito de preservar
+                        momentos, lugares e histórias através da fotografia.
+                        Um espaço para reunir registros que fazem parte da
+                        nossa cidade e da vida de quem passou por ela.
+                    </p>
+
+                    <div class="sobre-footer">
+
+                        <a href="#galeria" class="sobre-botao">
+                            Explorar memórias
+                            <span class="seta-explorar"><i class="fa-solid fa-right-long"></i></span>
+                        </a>
+
+                        <span class="sobre-localizacao">
+                            Riversul — SP
                         </span>
 
-                        Explore All
-
-                    </button>
-
-                </div>
-
-            </section>
-
-            <section class="section-galeria">
-                <div class="hero-galeria">
-
-
-                    <div class="grid-fotos">
-
-                        <div class="info-galeria">
-                            <div class="galeria-titulo-paragrafo">
-                                <h2>MEMÓRIAS ATRAVÉS DAS LENTES</h2>
-                                <p>Explore a coleção de fotos e histórias compartilhadas pela nossa comunidade.</p>
-                            </div>
-
-                            <div class="contador-galeria">
-                                <span id="galeria-atual"></span>
-                                <span>/</span>
-                                <span id="total-galerias"></span>
-                            </div>
-                        </div>
-
-                        <div class="card-fotos">
-                            <div class="galeria-foto">
-                                <img src="{{ url_for('static', filename='assets/image/Galeria/galeria-card-1.JPG') }}" alt="Foto de Riversul">
-                            </div>
-                            <div class="card-info">
-                                <h2>Memórias de 2026</h2>
-                                <p>Descubra a cidade através das histórias e fotografias.</p>
-                            </div>
-                        </div>
-
-                        <div class="card-fotos">
-                            <div class="galeria-foto">
-                                <img src="{{ url_for('static', filename='assets/image/Galeria/galeria-card-2.JPG') }}" alt="Foto de Riversul">
-                            </div>
-                            <div class="card-info">
-                                <h2>Memórias de 2025</h2>
-                                <p>Reviva momentos e histórias que marcaram o ano através de fotografias.</p>
-                            </div>
-                        </div>
-
-                        <div class="card-fotos">
-                            <div class="galeria-foto">
-                                <img src="{{ url_for('static', filename='assets/image/Galeria/galeria-card-3.JPG') }}" alt="Foto de Riversul">
-                            </div>
-                            <div class="card-info">
-                                <h2>Memórias de 2024</h2>
-                                <p>Relembre lugares, pessoas e momentos registrados ao longo do ano.</p>
-                            </div>
-                        </div>
-
-                        <div class="card-fotos">
-                            <div class="galeria-foto">
-                                <img src="{{ url_for('static', filename='assets/image/Galeria/galeria-card-4.JPG') }}" alt="Foto de Riversul">
-                            </div>
-                            <div class="card-info">
-                                <h2>Memórias de 2023</h2>
-                                <p>Explore fotografias que preservam momentos especiais e lembranças de outros
-                                    tempos.</p>
-                            </div>
-                        </div>
-
-                        <div class="card-fotos">
-                            <div class="galeria-foto">
-                                <img src="{{ url_for('static', filename='assets/image/Galeria/galeria-card-1.JPG') }}" alt="Foto de Riversul">
-                            </div>
-                            <div class="card-info">
-                                <h2>Memórias de 2022</h2>
-                                <p>Registros de um ano marcado por encontros, mudanças e novas lembranças.</p>
-                            </div>
-                        </div>
-
-                        <div class="card-fotos">
-                            <div class="galeria-foto">
-                                <img src="{{ url_for('static', filename='assets/image/Galeria/galeria-card-2.JPG') }}" alt="Foto de Riversul">
-                            </div>
-                            <div class="card-info">
-                                <h2>Memórias de 2021</h2>
-                                <p>Momentos que permanecem vivos através das imagens e das lembranças.</p>
-                            </div>
-                        </div>
-
-                        <div class="card-fotos">
-                            <div class="galeria-foto">
-                                <img src="{{ url_for('static', filename='assets/image/Galeria/galeria-card-3.JPG') }}" alt="Foto de Riversul">
-                            </div>
-                            <div class="card-info">
-                                <h2>Memórias de 2020</h2>
-                                <p>Um olhar sobre os momentos que fizeram parte de um ano inesquecível.</p>
-                            </div>
-                        </div>
-
-                        <div class="card-fotos">
-                            <div class="galeria-foto">
-                                <img src="{{ url_for('static', filename='assets/image/Galeria/galeria-card-4.JPG') }}" alt="Foto de Riversul">
-                            </div>
-                            <div class="card-info">
-                                <h2>Memórias de 2019</h2>
-                                <p>Fotografias que guardam histórias, encontros e momentos especiais.</p>
-                            </div>
-                        </div>
-
-                        <div class="card-fotos">
-                            <div class="galeria-foto">
-                                <img src="{{ url_for('static', filename='assets/image/Galeria/galeria-card-1.JPG') }}" alt="Foto de Riversul">
-                            </div>
-                            <div class="card-info">
-                                <h2>Memórias de 2018</h2>
-                                <p>Relembre cenas do cotidiano e histórias registradas naquele ano.</p>
-                            </div>
-                        </div>
-
-                        <div class="card-fotos">
-                            <div class="galeria-foto">
-                                <img src="{{ url_for('static', filename='assets/image/Galeria/galeria-card-2.JPG') }}" alt="Foto de Riversul">
-                            </div>
-                            <div class="card-info">
-                                <h2>Memórias de 2017</h2>
-                                <p>Registros de pessoas, lugares e momentos que merecem ser lembrados.</p>
-                            </div>
-                        </div>
-
-                        <div class="card-fotos">
-                            <div class="galeria-foto">
-                                <img src="{{ url_for('static', filename='assets/image/Galeria/galeria-card-3.JPG') }}" alt="Foto de Riversul">
-                            </div>
-                            <div class="card-info">
-                                <h2>Memórias de 2016</h2>
-                                <p>Uma coleção de lembranças que atravessaram o tempo através das lentes.</p>
-                            </div>
-                        </div>
-
-                        <div class="card-fotos">
-                            <div class="galeria-foto">
-                                <img src="{{ url_for('static', filename='assets/image/Galeria/galeria-card-4.JPG') }}" alt="Foto de Riversul">
-                            </div>
-                            <div class="card-info">
-                                <h2>Memórias de 2015</h2>
-                                <p>Histórias registradas em imagens para nunca serem esquecidas.</p>
-                            </div>
-                        </div>
-
-                        <div class="card-fotos">
-                            <div class="galeria-foto">
-                                <img src="{{ url_for('static', filename='assets/image/Galeria/galeria-card-1.JPG') }}" alt="Foto de Riversul">
-                            </div>
-                            <div class="card-info">
-                                <h2>Memórias de 2014</h2>
-                                <p>Fotografias que revelam um pouco da vida e das histórias daquele período.</p>
-                            </div>
-                        </div>
-
-                        <div class="card-fotos">
-                            <div class="galeria-foto">
-                                <img src="{{ url_for('static', filename='assets/image/Galeria/galeria-card-2.JPG') }}" alt="Foto de Riversul">
-                            </div>
-                            <div class="card-info">
-                                <h2>Memórias de 2013</h2>
-                                <p>Reviva momentos simples que se transformaram em grandes lembranças.</p>
-                            </div>
-                        </div>
-
-                        <div class="card-fotos">
-                            <div class="galeria-foto">
-                                <img src="{{ url_for('static', filename='assets/image/Galeria/galeria-card-3.JPG') }}" alt="Foto de Riversul">
-                            </div>
-                            <div class="card-info">
-                                <h2>Memórias de 2012</h2>
-                                <p>Registros de uma época que continua presente através das fotografias.</p>
-                            </div>
-                        </div>
-
-                        <div class="card-fotos">
-                            <div class="galeria-foto">
-                                <img src="{{ url_for('static', filename='assets/image/Galeria/galeria-card-4.JPG') }}" alt="Foto de Riversul">
-                            </div>
-                            <div class="card-info">
-                                <h2>Memórias de 2011</h2>
-                                <p>Histórias e momentos cotidianos preservados pelas lentes da comunidade.</p>
-                            </div>
-                        </div>
-
-                        <div class="card-fotos">
-                            <div class="galeria-foto">
-                                <img src="{{ url_for('static', filename='assets/image/Galeria/galeria-card-1.JPG') }}" alt="Foto de Riversul">
-                            </div>
-                            <div class="card-info">
-                                <h2>Memórias de 2010</h2>
-                                <p>Um registro de lugares e pessoas que fizeram parte daquela época.</p>
-                            </div>
-                        </div>
-
-                        <div class="card-fotos">
-                            <div class="galeria-foto">
-                                <img src="{{ url_for('static', filename='assets/image/Galeria/galeria-card-2.JPG') }}" alt="Foto de Riversul">
-                            </div>
-                            <div class="card-info">
-                                <h2>Memórias de 2009</h2>
-                                <p>Fotografias que preservam detalhes de uma cidade em constante transformação.</p>
-                            </div>
-                        </div>
-
-                        <div class="card-fotos">
-                            <div class="galeria-foto">
-                                <img src="{{ url_for('static', filename='assets/image/Galeria/galeria-card-3.JPG') }}" alt="Foto de Riversul">
-                            </div>
-                            <div class="card-info">
-                                <h2>Memórias de 2008</h2>
-                                <p>Relembre momentos, paisagens e histórias guardadas pelas fotografias.</p>
-                            </div>
-                        </div>
-
-                        <div class="card-fotos">
-                            <div class="galeria-foto">
-                                <img src="{{ url_for('static', filename='assets/image/Galeria/galeria-card-4.JPG') }}" alt="Foto de Riversul">
-                            </div>
-                            <div class="card-info">
-                                <h2>Memórias de 2007</h2>
-                                <p>Uma viagem pelas lembranças e pelos momentos que marcaram aquela época.</p>
-                            </div>
-                        </div>
-
-                        <div class="card-fotos">
-                            <div class="galeria-foto">
-                                <img src="{{ url_for('static', filename='assets/image/Galeria/galeria-card-1.JPG') }}" alt="Foto de Riversul">
-                            </div>
-                            <div class="card-info">
-                                <h2>Memórias de 2006</h2>
-                                <p>Registros que ajudam a contar a história da cidade através do tempo.</p>
-                            </div>
-                        </div>
-
-                        <div class="card-fotos">
-                            <div class="galeria-foto">
-                                <img src="{{ url_for('static', filename='assets/image/Galeria/galeria-card-2.JPG') }}" alt="Foto de Riversul">
-                            </div>
-                            <div class="card-info">
-                                <h2>Memórias de 2005</h2>
-                                <p>Momentos antigos que continuam vivos nas lembranças de quem os viveu.</p>
-                            </div>
-                        </div>
-
-                        <div class="card-fotos">
-                            <div class="galeria-foto">
-                                <img src="{{ url_for('static', filename='assets/image/Galeria/galeria-card-3.JPG') }}" alt="Foto de Riversul">
-                            </div>
-                            <div class="card-info">
-                                <h2>Memórias de 2004</h2>
-                                <p>Fotografias que revelam histórias e lembranças de uma época especial.</p>
-                            </div>
-                        </div>
-
-                        <div class="card-fotos">
-                            <div class="galeria-foto">
-                                <img src="{{ url_for('static', filename='assets/image/Galeria/galeria-card-4.JPG') }}" alt="Foto de Riversul">
-                            </div>
-                            <div class="card-info">
-                                <h2>Memórias de 2003</h2>
-                                <p>Uma coleção de registros que mantém vivas as memórias do passado.</p>
-                            </div>
-                        </div>
-
-                        <div class="card-fotos">
-                            <div class="galeria-foto">
-                                <img src="{{ url_for('static', filename='assets/image/Galeria/galeria-card-1.JPG') }}" alt="Foto de Riversul">
-                            </div>
-                            <div class="card-info">
-                                <h2>Memórias de 2002</h2>
-                                <p>Histórias antigas preservadas em fotografias para as próximas gerações.</p>
-                            </div>
-                        </div>
-
-                        <div class="card-fotos">
-                            <div class="galeria-foto">
-                                <img src="{{ url_for('static', filename='assets/image/Galeria/galeria-card-2.JPG') }}" alt="Foto de Riversul">
-                            </div>
-                            <div class="card-info">
-                                <h2>Memórias de 2001</h2>
-                                <p>Recordações de uma época guardadas através das lentes e da memória.</p>
-                            </div>
-                        </div>
-
-                        <div class="card-fotos">
-                            <div class="galeria-foto">
-                                <img src="{{ url_for('static', filename='assets/image/Galeria/galeria-card-3.JPG') }}" alt="Foto de Riversul">
-                            </div>
-                            <div class="card-info">
-                                <h2>Memórias de 2000</h2>
-                                <p>Um retrato do passado e das histórias que continuam fazendo parte da nossa
-                                    memória.</p>
-                            </div>
-                        </div>
-
-                        <div class="card-fotos">
-                            <div class="galeria-foto">
-                                <img src="{{ url_for('static', filename='assets/image/Galeria/galeria-card-4.JPG') }}" alt="Foto de Riversul">
-                            </div>
-                            <div class="card-info">
-                                <h2>Memórias dos demais anos</h2>
-                                <p>Um retrato do passado e das histórias que continuam fazendo parte da nossa
-                                    memória.</p>
-                            </div>
-                        </div>
-
-                    </div>
-
-
-                    <div class="ver-mais-galeria-container">
-                        <button class="btn-ver-mais" id="btn-ver-mais">
-                            <i class="fa-solid fa-chevron-down"></i>
-                        </button>
-                        <button class="btn-ver-menos">
-                            <i class="fa-solid fa-chevron-up"></i>
-                        </button>
-                    </div>
-                </div>
-            </section>
-
-            <section class="sobre" id="sobre">
-
-                <div class="sobre-container">
-
-                    <!-- Lado esquerdo -->
-                    <div class="sobre-conteudo">
-
-                        <div class="sobre-label">
-                            <span>SOBRE O PROJETO</span>
-                        </div>
-
-                        <h2>
-                            MEMÓRIAS<br>
-                            ATRAVÉS DAS<br>
-                            <em>LENTES.</em>
-                        </h2>
-
-                        <p class="sobre-intro">
-                            Algumas histórias não precisam ser contadas.
-                            Basta olhar para uma fotografia para lembrar.
-                        </p>
-
-                        <p class="sobre-texto">
-                            Este projeto nasceu com o propósito de preservar
-                            momentos, lugares e histórias através da fotografia.
-                            Um espaço para reunir registros que fazem parte da
-                            nossa cidade e da vida de quem passou por ela.
-                        </p>
-
-                        <div class="sobre-footer">
-
-                            <a href="#galeria" class="sobre-botao">
-                                Explorar memórias
-                                <span class="seta-explorar"><i class="fa-solid fa-right-long"></i></span>
-                            </a>
-
-                            <span class="sobre-localizacao">
-                                Riversul — SP
-                            </span>
-
-                        </div>
-
-                    </div>
-
-
-                    <!-- Lado direito -->
-                    <div class="sobre-imagens">
-
-                        <div class="imagem-principal">
-
-                            <img src="{{ url_for('static', filename='assets/image/Sobre-projeto/sobre-riversul2.jpg') }}"
-                                alt="Fotografia histórica da cidade">
-
-                            <span class="imagem-numero">PRAÇA </span>
-
-                        </div>
-
-                        <div class="imagem-secundaria">
-
-                            <img src="{{ url_for('static', filename='assets/image/Sobre-projeto/sobre-riversul1.jpg') }}" alt="Memória da cidade">
-
-                            <span>IGREJA MATRIZ</span>
-
-                        </div>
-
-                        <div class="imagem-detalhe">
-                            <span>CAPTURAR</span>
-                            <span>GUARDAR</span>
-                            <span>LEMBRAR</span>
-                        </div>
-
                     </div>
 
                 </div>
 
-            </section>
 
-        </div>
-    </main>
+                <!-- Lado direito -->
+                <div class="sobre-imagens">
+
+                    <div class="imagem-principal">
+
+                        <img src="{{ url_for('static', filename='assets/image/Sobre-projeto/sobre-riversul2.jpg') }}"
+                            alt="Fotografia histórica da cidade">
+
+                        <span class="imagem-numero">PRAÇA </span>
+
+                    </div>
+
+                    <div class="imagem-secundaria">
+
+                        <img src="{{ url_for('static', filename='assets/image/Sobre-projeto/sobre-riversul1.jpg') }}"
+                            alt="Memória da cidade">
+
+                        <span>IGREJA MATRIZ</span>
+
+                    </div>
+
+                    <div class="imagem-detalhe">
+                        <span>CAPTURAR</span>
+                        <span>GUARDAR</span>
+                        <span>LEMBRAR</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </div>
+</main>
 
 {% endblock %}

@@ -40,7 +40,43 @@ def index():
     return render_template("index.html")
 
 
+# Pagina para visualizar as memorias de um ano
+@app.route("/fotos/<ano>")
+def fotos_por_ano(ano):
 
+    # Inicia a consulta relacionando cada foto ao seu autor
+    consulta = db.session.query(Foto, Usuario.usuario).join(
+        Usuario, Foto.usuario_id == Usuario.id
+    )
+
+    # Verifica se o usuario escolheu anos desconhecidos
+    if ano == "outros":
+
+        consulta = consulta.filter(Foto.ano.is_(None))
+        titulo_pagina = "Memórias de outros anos"
+
+    else:
+
+        # Verifica se o ano informado e valido
+        try:
+            ano = int(ano)
+        except ValueError:
+            return "Ano inválido!", 400
+
+        # Busca somente as fotos cadastradas no ano escolhido
+        consulta = consulta.filter(Foto.ano == ano)
+        titulo_pagina = f"Memórias de {ano}"
+
+    # Busca as fotos junto com o nome de cada autor
+    fotos = consulta.order_by(Foto.id.desc()).all()
+
+    # Mostra as fotos encontradas na pagina
+    return render_template(
+        "fotos.html",
+        fotos=fotos,
+        titulo_pagina=titulo_pagina
+    )
+    
 
 # Pagina para publicar uma nova memoria
 @app.route("/publicar", methods=["GET", "POST"])

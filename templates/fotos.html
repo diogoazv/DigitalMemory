@@ -1,0 +1,239 @@
+
+{% extends "base.html" %}
+
+{% block title %}{{ titulo_pagina }} - Digital Memory{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/fotos.css') }}">
+{% endblock %}
+
+{% block content %}
+<main class="arquivo-fotos">
+
+    <header class="arquivo-cabecalho">
+
+        <a href="{{ url_for('index') }}" class="arquivo-voltar">
+            <i class="fa-solid fa-arrow-left"></i>
+            Voltar ao início
+        </a>
+
+        <span class="arquivo-etiqueta">ARQUIVO DIGITAL DE RIVERSUL</span>
+
+        <h1>{{ titulo_pagina }}</h1>
+
+        <p class="arquivo-introducao">
+            Histórias, lugares e momentos preservados por quem vive
+            e guarda lembranças da nossa cidade.
+        </p>
+
+        <div class="arquivo-resumo">
+            <span>
+                <i class="fa-regular fa-images"></i>
+                {{ fotos|length }}
+                {% if fotos|length == 1 %}
+                    fotografia
+                {% else %}
+                    fotografias
+                {% endif %}
+            </span>
+            <span class="arquivo-linha"></span>
+            <span>Memórias compartilhadas</span>
+        </div>
+
+    </header>
+
+    {% if fotos %}
+
+        <section class="lista-fotos" aria-label="Fotografias publicadas">
+
+            {% for foto, autor in fotos %}
+
+                <article class="foto-item">
+
+                <button
+                    type="button"
+                    class="foto-imagem"
+                    data-lightbox-src="{{ url_for('servir_upload', nome_arquivo=foto.imagem) }}"
+                    data-lightbox-alt="{{ foto.titulo }}"
+                    aria-label="Ampliar fotografia: {{ foto.titulo }}"
+                >
+                    <img
+                        src="{{ url_for('servir_upload', nome_arquivo=foto.imagem) }}"
+                        alt=""
+                        loading="lazy"
+                    >
+                </button>
+
+                    <div class="foto-conteudo">
+
+                        <div class="foto-autor">
+                            <span class="autor-icone">
+                                <i class="fa-solid fa-user"></i>
+                            </span>
+
+                            <div class="autor-informacao">
+                                <span class="autor-legenda">PUBLICADA POR</span>
+                                <span class="autor-nome">{{ autor }}</span>
+                            </div>
+                        </div>
+
+                        <div class="foto-texto">
+                            <span class="foto-categoria">
+                                MEMÓRIA DE RIVERSUL
+                            </span>
+
+                            <h2>{{ foto.titulo }}</h2>
+
+                            <p>{{ foto.descricao }}</p>
+                        </div>
+
+                        <div class="foto-rodape">
+                            <span>
+                                <i class="fa-regular fa-heart"></i>
+                                Uma lembrança preservada
+                            </span>
+
+                            {% if foto.ano %}
+                                <span class="foto-ano">{{ foto.ano }}</span>
+                            {% else %}
+                                <span class="foto-ano">Ano não informado</span>
+                            {% endif %}
+                        </div>
+
+                    </div>
+
+                </article>
+
+            {% endfor %}
+
+        </section>
+
+    {% else %}
+
+        <section class="arquivo-vazio">
+            <i class="fa-regular fa-images"></i>
+
+            <h2>Esta história ainda está por ser contada.</h2>
+
+            <p>
+                Ainda não há fotografias nesta categoria.
+                Que tal compartilhar uma lembrança de Riversul?
+            </p>
+
+            <a href="{{ url_for('publicar') }}" class="arquivo-botao">
+                <i class="fa-solid fa-plus"></i>
+                Compartilhar uma memória
+            </a>
+        </section>
+
+    {% endif %}
+
+    
+<div
+    class="foto-lightbox"
+    id="foto-lightbox"
+    aria-hidden="true"
+    hidden
+>
+    <div
+        class="foto-lightbox-conteudo"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Fotografia ampliada"
+    >
+        <button
+            type="button"
+            class="foto-lightbox-fechar"
+            aria-label="Fechar fotografia ampliada"
+        >
+            <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+        </button>
+
+        <img
+            class="foto-lightbox-imagem"
+            src=""
+            alt=""
+        >
+    </div>
+</div>
+
+
+</main>
+
+
+<script>
+    // Elementos da janela de fotografia ampliada
+    const lightbox = document.getElementById('foto-lightbox');
+    const lightboxImagem = document.querySelector('.foto-lightbox-imagem');
+    const botaoFechar = document.querySelector('.foto-lightbox-fechar');
+
+    // Guarda o botão da fotografia para devolver o foco ao fechar
+    let botaoFotografiaAnterior = null;
+
+    // Abre a fotografia selecionada
+    function abrirFotografia(botao) {
+        const caminhoImagem = botao.dataset.lightboxSrc;
+        const descricaoImagem = botao.dataset.lightboxAlt;
+
+        if (!caminhoImagem) {
+            return;
+        }
+
+        botaoFotografiaAnterior = botao;
+
+        lightboxImagem.src = caminhoImagem;
+        lightboxImagem.alt = descricaoImagem || 'Fotografia ampliada';
+
+        lightbox.hidden = false;
+        lightbox.setAttribute('aria-hidden', 'false');
+
+        // Impede que a página role enquanto a janela estiver aberta
+        document.body.style.overflow = 'hidden';
+
+        // Deixa o botão de fechar pronto para uso
+        botaoFechar.focus();
+    }
+
+    // Fecha a janela e limpa a imagem carregada
+    function fecharFotografia() {
+        lightbox.hidden = true;
+        lightbox.setAttribute('aria-hidden', 'true');
+
+        lightboxImagem.src = '';
+        lightboxImagem.alt = '';
+
+        document.body.style.overflow = '';
+
+        // Devolve o foco à fotografia que foi selecionada
+        if (botaoFotografiaAnterior) {
+            botaoFotografiaAnterior.focus();
+            botaoFotografiaAnterior = null;
+        }
+    }
+
+    // Adiciona o evento de clique a todas as fotografias
+    document.querySelectorAll('[data-lightbox-src]').forEach(function (botao) {
+        botao.addEventListener('click', function () {
+            abrirFotografia(botao);
+        });
+    });
+
+    // Fecha ao clicar no botão X
+    botaoFechar.addEventListener('click', fecharFotografia);
+
+    // Fecha ao clicar no fundo escuro, mas não na imagem
+    lightbox.addEventListener('click', function (evento) {
+        if (evento.target === lightbox) {
+            fecharFotografia();
+        }
+    });
+
+    // Fecha ao pressionar a tecla Esc
+    document.addEventListener('keydown', function (evento) {
+        if (evento.key === 'Escape' && !lightbox.hidden) {
+            fecharFotografia();
+        }
+    });
+</script>
+
+{% endblock %}

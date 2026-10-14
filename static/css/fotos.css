@@ -1,0 +1,492 @@
+/* Arquivo fotográfico */
+
+.arquivo-fotos {
+    --arquivo-texto: #25251f;
+    --arquivo-suave: #77766f;
+    --arquivo-borda: #e8e6df;
+    --arquivo-fundo: #faf9f6;
+
+    width: min(1200px, 92%);
+    margin: 0 auto;
+    padding: 46px 0 72px;
+    color: var(--arquivo-texto);
+}
+
+/* Cabeçalho */
+
+.arquivo-cabecalho {
+    margin: 0 auto 38px;
+    text-align: center;
+}
+
+.arquivo-voltar {
+    display: table;
+    margin: 0 auto 34px 0;
+    color: var(--arquivo-texto);
+    font-size: 13px;
+    text-decoration: none;
+    transition: opacity 0.2s ease;
+}
+
+.arquivo-voltar:hover {
+    opacity: 0.6;
+}
+
+.arquivo-voltar i {
+    margin-right: 8px;
+}
+
+.arquivo-etiqueta,
+.foto-categoria {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.7px;
+}
+
+.arquivo-etiqueta {
+    color: #8b806b;
+}
+
+.arquivo-cabecalho h1 {
+    margin: 14px 0;
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: clamp(34px, 5vw, 54px);
+    font-weight: 500;
+    line-height: 1.15;
+    overflow-wrap: anywhere;
+}
+
+.arquivo-introducao {
+    max-width: 570px;
+    margin: 0 auto;
+    color: var(--arquivo-suave);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.arquivo-resumo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 22px;
+    color: var(--arquivo-suave);
+    font-size: 12px;
+}
+
+.arquivo-resumo i {
+    margin-right: 5px;
+}
+
+.arquivo-linha {
+    width: 22px;
+    height: 1px;
+    background: #c9c4b8;
+}
+
+/* Grade responsiva de fotografias */
+
+.lista-fotos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+    gap: 24px;
+}
+
+/* Card individual */
+
+.foto-item {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid var(--arquivo-borda);
+    border-radius: 5px;
+    transition:
+        border-color 0.25s ease,
+        box-shadow 0.25s ease,
+        transform 0.25s ease;
+}
+
+.foto-item:hover {
+    border-color: #d6d0c3;
+    box-shadow: 0 8px 24px rgb(40 35 25 / 6%);
+    transform: translateY(-2px);
+}
+
+.foto-imagem {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 260px;
+    min-width: 0;
+    overflow: hidden;
+    background: #f5f4f0;
+}
+
+/* Mantém a proporção original e não corta a fotografia */
+
+.foto-imagem img {
+    display: block;
+    width: 90%;
+
+    object-fit: cover;
+    object-position: center;
+}
+
+/* Informações do card */
+
+.foto-conteudo {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+    padding: 18px 20px 16px;
+}
+
+/* Autor */
+
+.foto-autor {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--arquivo-borda);
+}
+
+.autor-icone {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: #f0eee8;
+    color: #6f6759;
+    font-size: 13px;
+}
+
+.autor-informacao {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+.autor-legenda {
+    color: var(--arquivo-suave);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+}
+
+.autor-nome {
+    font-size: 12px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+/* Título e descrição */
+
+.foto-texto {
+    padding: 17px 0;
+}
+
+.foto-categoria {
+    color: #95876c;
+    font-size: 9px;
+    letter-spacing: 1.3px;
+}
+
+.foto-texto h2 {
+    margin: 9px 0 10px;
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: clamp(20px, 2vw, 24px);
+    font-weight: 500;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+}
+
+.foto-texto p {
+    margin: 0;
+    color: #66655f;
+    font-size: 12px;
+    line-height: 1.75;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+}
+
+/* Rodapé do card */
+
+.foto-rodape {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: auto;
+    padding-top: 13px;
+    border-top: 1px solid var(--arquivo-borda);
+    color: var(--arquivo-suave);
+    font-size: 10px;
+}
+
+.foto-rodape i {
+    margin-right: 4px;
+}
+
+.foto-ano {
+    color: #655c4c;
+    font-weight: 700;
+}
+
+/* Estado sem fotografias */
+
+.arquivo-vazio {
+    padding: 55px 22px;
+    border: 1px solid var(--arquivo-borda);
+    text-align: center;
+}
+
+.arquivo-vazio>i {
+    color: #8b806b;
+    font-size: 34px;
+}
+
+.arquivo-vazio h2 {
+    margin: 18px 0 10px;
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: clamp(22px, 4vw, 30px);
+    font-weight: 500;
+}
+
+.arquivo-vazio p {
+    max-width: 450px;
+    margin: 0 auto;
+    color: var(--arquivo-suave);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.arquivo-botao {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    margin-top: 22px;
+    padding: 11px 16px;
+    background: #292923;
+    color: #fff;
+    font-size: 12px;
+    text-decoration: none;
+    transition: background 0.2s ease;
+}
+
+.arquivo-botao:hover {
+    background: #4a493f;
+}
+
+/* Telas menores */
+
+@media (max-width: 650px) {
+    .arquivo-fotos {
+        width: 92%;
+        padding-top: 30px;
+        padding-bottom: 48px;
+    }
+
+    .arquivo-cabecalho {
+        margin-bottom: 28px;
+        text-align: left;
+    }
+
+    .arquivo-voltar {
+        margin-bottom: 28px;
+    }
+
+    .arquivo-cabecalho h1 {
+        font-size: clamp(31px, 8vw, 42px);
+    }
+
+    .arquivo-introducao {
+        font-size: 13px;
+        line-height: 1.75;
+    }
+
+    .arquivo-resumo {
+        justify-content: flex-start;
+        gap: 10px;
+        font-size: 11px;
+    }
+
+    .lista-fotos {
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+        gap: 18px;
+    }
+
+    .foto-conteudo {
+        padding: 16px 17px 14px;
+    }
+
+    .foto-texto {
+        padding: 15px 0;
+    }
+
+    .foto-texto h2 {
+        font-size: 22px;
+    }
+}
+
+/* Celulares estreitos */
+
+@media (max-width: 360px) {
+    .lista-fotos {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .foto-conteudo {
+        padding-right: 14px;
+        padding-left: 14px;
+    }
+
+    .arquivo-resumo {
+        gap: 8px;
+    }
+
+    .arquivo-linha {
+        width: 14px;
+    }
+}
+
+/* Respeita quem prefere menos animações */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .foto-item,
+    .arquivo-voltar,
+    .arquivo-botao {
+        transition: none;
+    }
+
+    .foto-item:hover {
+        transform: none;
+    }
+}
+
+
+
+/* Botão que permite ampliar a fotografia */
+.foto-imagem {
+    appearance: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 0;
+    border: none;
+    cursor: zoom-in;
+    text-align: left;
+}
+
+/* Destaque visível ao navegar pelo teclado */
+.foto-imagem:focus-visible {
+    outline: 2px solid #222;
+    outline-offset: 3px;
+}
+
+/* Fundo escuro da janela */
+.foto-lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 24px;
+    background: rgba(0, 0, 0, 0.90);
+}
+
+/* Mantém a janela escondida quando o atributo hidden está presente */
+.foto-lightbox[hidden] {
+    display: none;
+}
+
+/* Área que contém a imagem ampliada */
+.foto-lightbox-conteudo {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    height: 100%;
+}
+
+/* Imagem ampliada sem cortes e sem distorção */
+.foto-lightbox-imagem {
+    display: block;
+    max-width: 100%;
+    max-height: 88vh;
+
+    width: auto;
+    height: auto;
+
+    object-fit: contain;
+    border-radius: 4px;
+}
+
+/* Botão de fechar */
+.foto-lightbox-fechar {
+    position: absolute;
+    top: 0;
+    right: 0;
+    z-index: 1;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 44px;
+    height: 44px;
+
+    padding: 0;
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    border-radius: 50%;
+
+    background: rgba(0, 0, 0, 0.45);
+    color: #fff;
+
+    font-size: 25px;
+    cursor: pointer;
+
+    transition: background 0.2s ease;
+}
+
+.foto-lightbox-fechar:hover {
+    background: rgba(255, 255, 255, 0.18);
+}
+
+/* Ajustes para celulares */
+@media (max-width: 600px) {
+    .foto-lightbox {
+        padding: 14px;
+    }
+
+    .foto-lightbox-imagem {
+        max-width: 100%;
+        max-height: 82vh;
+    }
+
+    .foto-lightbox-fechar {
+        top: 8px;
+        right: 8px;
+        width: 40px;
+        height: 40px;
+    }
+}
+

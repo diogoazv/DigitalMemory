@@ -229,6 +229,7 @@
     .grid-fotos {
         gap: 20px;
     }
+
     .card-fotos {
         width: 280px;
     }
@@ -237,6 +238,7 @@
         width: 275px;
         height: 275px;
     }
+
     .card-info {
         width: 275px;
     }
@@ -468,3 +470,4 @@
     }
 
 }
+
