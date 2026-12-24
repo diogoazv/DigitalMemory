@@ -5,7 +5,7 @@
 {% block content %}
 
 <main>
-    <div class="container">
+    <div id="galeria" class="container">
         <section class="section-hero">
 
             <div class="hero">
@@ -57,7 +57,7 @@
                 </div>
 
                 <!-- Botao -->
-                <button class="botao">
+                <a href="{{ url_for('fotos_por_ano', ano='todos') }}" class="botao">
 
                     <span class="botao-icone-wrapper">
 
@@ -69,7 +69,7 @@
 
                     Explore All
 
-                </button>
+                </a>
 
             </div>
 
@@ -94,7 +94,9 @@
                         </div>
                     </div>
 
-                    <div class="card-fotos ">
+
+                <a href="{{ url_for('fotos_por_ano', ano=2026) }}" class="card-fotos-link">
+                    <div class="card-fotos">
                         <div class="galeria-foto">
                             <img src="{{ url_for('static', filename='assets/image/Galeria/galeria-card-1.JPG') }}"
                                 alt="Foto de Riversul">
@@ -103,9 +105,10 @@
                             <h2>Memórias de 2026</h2>
                             <p>Descubra a cidade através das histórias e fotografias.</p>
                         </div>
-
                     </div>
+                </a>
 
+                <a href="{{ url_for('fotos_por_ano', ano=2025) }}" class="card-fotos-link">
                     <div class="card-fotos">
                         <div class="galeria-foto">
                             <img src="{{ url_for('static', filename='assets/image/Galeria/galeria-card-2.JPG') }}"
@@ -116,7 +119,9 @@
                             <p>Reviva momentos e histórias que marcaram o ano através de fotografias.</p>
                         </div>
                     </div>
+                </a>
 
+                <a href="{{ url_for('fotos_por_ano', ano=2024) }}" class="card-fotos-link">
                     <div class="card-fotos">
                         <div class="galeria-foto">
                             <img src="{{ url_for('static', filename='assets/image/Galeria/galeria-card-3.JPG') }}"
@@ -127,7 +132,9 @@
                             <p>Relembre lugares, pessoas e momentos registrados ao longo do ano.</p>
                         </div>
                     </div>
+                </a>
 
+                <a href="{{ url_for('fotos_por_ano', ano=2023) }}" class="card-fotos-link">
                     <div class="card-fotos">
                         <div class="galeria-foto">
                             <img src="{{ url_for('static', filename='assets/image/Galeria/galeria-card-4.JPG') }}"
@@ -135,14 +142,15 @@
                         </div>
                         <div class="card-info">
                             <h2>Memórias de 2023</h2>
-                            <p>Explore fotografias que preservam momentos especiais e lembranças de outros
-                                tempos.</p>
+                            <p>Explore fotografias que preservam momentos especiais e lembranças de outros tempos.</p>
                         </div>
                     </div>
+                </a>
 
+                <a href="{{ url_for('fotos_por_ano', ano=2022) }}" class="card-fotos-link">
                     <div class="card-fotos">
                         <div class="galeria-foto">
-                            <img src="{{ url_for('static', filename='assets/image/Galeria/galeria-card-1.JPG') }}"
+                            <img src="{{ url_for('static', filename='assets/image/Galeria/galeria-card-5.JPG') }}"
                                 alt="Foto de Riversul">
                         </div>
                         <div class="card-info">
@@ -150,10 +158,12 @@
                             <p>Registros de um ano marcado por encontros, mudanças e novas lembranças.</p>
                         </div>
                     </div>
+                </a>
 
+                <a href="{{ url_for('fotos_por_ano', ano=2021) }}" class="card-fotos-link">
                     <div class="card-fotos">
                         <div class="galeria-foto">
-                            <img src="{{ url_for('static', filename='assets/image/Galeria/galeria-card-2.JPG') }}"
+                            <img src="{{ url_for('static', filename='assets/image/Galeria/galeria-card-6.JPG') }}"
                                 alt="Foto de Riversul">
                         </div>
                         <div class="card-info">
@@ -161,10 +171,12 @@
                             <p>Momentos que permanecem vivos através das imagens e das lembranças.</p>
                         </div>
                     </div>
+                </a>
 
+                <a href="{{ url_for('fotos_por_ano', ano=2020) }}" class="card-fotos-link">
                     <div class="card-fotos">
                         <div class="galeria-foto">
-                            <img src="{{ url_for('static', filename='assets/image/Galeria/galeria-card-3.JPG') }}"
+                            <img src="{{ url_for('static', filename='assets/image/Galeria/galeria-card-7.JPG') }}"
                                 alt="Foto de Riversul">
                         </div>
                         <div class="card-info">
@@ -172,10 +184,12 @@
                             <p>Um olhar sobre os momentos que fizeram parte de um ano inesquecível.</p>
                         </div>
                     </div>
+                </a>
 
+                <a href="{{ url_for('fotos_por_ano', ano=2019) }}" class="card-fotos-link">
                     <div class="card-fotos">
                         <div class="galeria-foto">
-                            <img src="{{ url_for('static', filename='assets/image/Galeria/galeria-card-4.JPG') }}"
+                            <img src="{{ url_for('static', filename='assets/image/Galeria/galeria-card-8.JPG') }}"
                                 alt="Foto de Riversul">
                         </div>
                         <div class="card-info">
@@ -183,10 +197,12 @@
                             <p>Fotografias que guardam histórias, encontros e momentos especiais.</p>
                         </div>
                     </div>
+                </a>
 
+                <a href="{{ url_for('fotos_por_ano', ano=2018) }}" class="card-fotos-link">
                     <div class="card-fotos">
                         <div class="galeria-foto">
-                            <img src="{{ url_for('static', filename='assets/image/Galeria/galeria-card-1.JPG') }}"
+                            <img src="{{ url_for('static', filename='assets/image/Galeria/galeria-card-9.JPG') }}"
                                 alt="Foto de Riversul">
                         </div>
                         <div class="card-info">
@@ -194,10 +210,12 @@
                             <p>Relembre cenas do cotidiano e histórias registradas naquele ano.</p>
                         </div>
                     </div>
+                </a>
 
+                <a href="{{ url_for('fotos_por_ano', ano=2017) }}" class="card-fotos-link">
                     <div class="card-fotos">
                         <div class="galeria-foto">
-                            <img src="{{ url_for('static', filename='assets/image/Galeria/galeria-card-2.JPG') }}"
+                            <img src="{{ url_for('static', filename='assets/image/Galeria/galeria-card-10.JPG') }}"
                                 alt="Foto de Riversul">
                         </div>
                         <div class="card-info">
@@ -205,10 +223,12 @@
                             <p>Registros de pessoas, lugares e momentos que merecem ser lembrados.</p>
                         </div>
                     </div>
+                </a>
 
+                <a href="{{ url_for('fotos_por_ano', ano=2016) }}" class="card-fotos-link">
                     <div class="card-fotos">
                         <div class="galeria-foto">
-                            <img src="{{ url_for('static', filename='assets/image/Galeria/galeria-card-3.JPG') }}"
+                            <img src="{{ url_for('static', filename='assets/image/Galeria/galeria-card-11.JPG') }}"
                                 alt="Foto de Riversul">
                         </div>
                         <div class="card-info">
@@ -216,10 +236,12 @@
                             <p>Uma coleção de lembranças que atravessaram o tempo através das lentes.</p>
                         </div>
                     </div>
+                </a>
 
+                <a href="{{ url_for('fotos_por_ano', ano=2015) }}" class="card-fotos-link">
                     <div class="card-fotos">
                         <div class="galeria-foto">
-                            <img src="{{ url_for('static', filename='assets/image/Galeria/galeria-card-4.JPG') }}"
+                            <img src="{{ url_for('static', filename='assets/image/Galeria/galeria-card-12.JPG') }}"
                                 alt="Foto de Riversul">
                         </div>
                         <div class="card-info">
@@ -227,10 +249,12 @@
                             <p>Histórias registradas em imagens para nunca serem esquecidas.</p>
                         </div>
                     </div>
+                </a>
 
+                <a href="{{ url_for('fotos_por_ano', ano=2014) }}" class="card-fotos-link">
                     <div class="card-fotos">
                         <div class="galeria-foto">
-                            <img src="{{ url_for('static', filename='assets/image/Galeria/galeria-card-1.JPG') }}"
+                            <img src="{{ url_for('static', filename='assets/image/Galeria/galeria-card-13.JPG') }}"
                                 alt="Foto de Riversul">
                         </div>
                         <div class="card-info">
@@ -238,10 +262,12 @@
                             <p>Fotografias que revelam um pouco da vida e das histórias daquele período.</p>
                         </div>
                     </div>
+                </a>
 
+                <a href="{{ url_for('fotos_por_ano', ano=2013) }}" class="card-fotos-link">
                     <div class="card-fotos">
                         <div class="galeria-foto">
-                            <img src="{{ url_for('static', filename='assets/image/Galeria/galeria-card-2.JPG') }}"
+                            <img src="{{ url_for('static', filename='assets/image/Galeria/galeria-card-14.JPG') }}"
                                 alt="Foto de Riversul">
                         </div>
                         <div class="card-info">
@@ -249,10 +275,12 @@
                             <p>Reviva momentos simples que se transformaram em grandes lembranças.</p>
                         </div>
                     </div>
+                </a>
 
+                <a href="{{ url_for('fotos_por_ano', ano=2012) }}" class="card-fotos-link">
                     <div class="card-fotos">
                         <div class="galeria-foto">
-                            <img src="{{ url_for('static', filename='assets/image/Galeria/galeria-card-3.JPG') }}"
+                            <img src="{{ url_for('static', filename='assets/image/Galeria/galeria-card-15.JPG') }}"
                                 alt="Foto de Riversul">
                         </div>
                         <div class="card-info">
@@ -260,10 +288,12 @@
                             <p>Registros de uma época que continua presente através das fotografias.</p>
                         </div>
                     </div>
+                </a>
 
+                <a href="{{ url_for('fotos_por_ano', ano=2011) }}" class="card-fotos-link">
                     <div class="card-fotos">
                         <div class="galeria-foto">
-                            <img src="{{ url_for('static', filename='assets/image/Galeria/galeria-card-4.JPG') }}"
+                            <img src="{{ url_for('static', filename='assets/image/Galeria/galeria-card-16.JPG') }}"
                                 alt="Foto de Riversul">
                         </div>
                         <div class="card-info">
@@ -271,10 +301,12 @@
                             <p>Histórias e momentos cotidianos preservados pelas lentes da comunidade.</p>
                         </div>
                     </div>
+                </a>
 
+                <a href="{{ url_for('fotos_por_ano', ano=2010) }}" class="card-fotos-link">
                     <div class="card-fotos">
                         <div class="galeria-foto">
-                            <img src="{{ url_for('static', filename='assets/image/Galeria/galeria-card-1.JPG') }}"
+                            <img src="{{ url_for('static', filename='assets/image/Galeria/galeria-card-17.JPG') }}"
                                 alt="Foto de Riversul">
                         </div>
                         <div class="card-info">
@@ -282,10 +314,12 @@
                             <p>Um registro de lugares e pessoas que fizeram parte daquela época.</p>
                         </div>
                     </div>
+                </a>
 
+                <a href="{{ url_for('fotos_por_ano', ano=2009) }}" class="card-fotos-link">
                     <div class="card-fotos">
                         <div class="galeria-foto">
-                            <img src="{{ url_for('static', filename='assets/image/Galeria/galeria-card-2.JPG') }}"
+                            <img src="{{ url_for('static', filename='assets/image/Galeria/galeria-card-18.JPG') }}"
                                 alt="Foto de Riversul">
                         </div>
                         <div class="card-info">
@@ -293,10 +327,12 @@
                             <p>Fotografias que preservam detalhes de uma cidade em constante transformação.</p>
                         </div>
                     </div>
+                </a>
 
+                <a href="{{ url_for('fotos_por_ano', ano=2008) }}" class="card-fotos-link">
                     <div class="card-fotos">
                         <div class="galeria-foto">
-                            <img src="{{ url_for('static', filename='assets/image/Galeria/galeria-card-3.JPG') }}"
+                            <img src="{{ url_for('static', filename='assets/image/Galeria/galeria-card-19.JPG') }}"
                                 alt="Foto de Riversul">
                         </div>
                         <div class="card-info">
@@ -304,10 +340,12 @@
                             <p>Relembre momentos, paisagens e histórias guardadas pelas fotografias.</p>
                         </div>
                     </div>
+                </a>
 
+                <a href="{{ url_for('fotos_por_ano', ano=2007) }}" class="card-fotos-link">
                     <div class="card-fotos">
                         <div class="galeria-foto">
-                            <img src="{{ url_for('static', filename='assets/image/Galeria/galeria-card-4.JPG') }}"
+                            <img src="{{ url_for('static', filename='assets/image/Galeria/galeria-card-20.JPG') }}"
                                 alt="Foto de Riversul">
                         </div>
                         <div class="card-info">
@@ -315,10 +353,12 @@
                             <p>Uma viagem pelas lembranças e pelos momentos que marcaram aquela época.</p>
                         </div>
                     </div>
+                </a>
 
+                <a href="{{ url_for('fotos_por_ano', ano=2006) }}" class="card-fotos-link">
                     <div class="card-fotos">
                         <div class="galeria-foto">
-                            <img src="{{ url_for('static', filename='assets/image/Galeria/galeria-card-1.JPG') }}"
+                            <img src="{{ url_for('static', filename='assets/image/Galeria/galeria-card-21.JPG') }}"
                                 alt="Foto de Riversul">
                         </div>
                         <div class="card-info">
@@ -326,10 +366,12 @@
                             <p>Registros que ajudam a contar a história da cidade através do tempo.</p>
                         </div>
                     </div>
+                </a>
 
+                <a href="{{ url_for('fotos_por_ano', ano=2005) }}" class="card-fotos-link">
                     <div class="card-fotos">
                         <div class="galeria-foto">
-                            <img src="{{ url_for('static', filename='assets/image/Galeria/galeria-card-2.JPG') }}"
+                            <img src="{{ url_for('static', filename='assets/image/Galeria/galeria-card-22.JPG') }}"
                                 alt="Foto de Riversul">
                         </div>
                         <div class="card-info">
@@ -337,10 +379,12 @@
                             <p>Momentos antigos que continuam vivos nas lembranças de quem os viveu.</p>
                         </div>
                     </div>
+                </a>
 
+                <a href="{{ url_for('fotos_por_ano', ano=2004) }}" class="card-fotos-link">
                     <div class="card-fotos">
                         <div class="galeria-foto">
-                            <img src="{{ url_for('static', filename='assets/image/Galeria/galeria-card-3.JPG') }}"
+                            <img src="{{ url_for('static', filename='assets/image/Galeria/galeria-card-23.JPG') }}"
                                 alt="Foto de Riversul">
                         </div>
                         <div class="card-info">
@@ -348,10 +392,12 @@
                             <p>Fotografias que revelam histórias e lembranças de uma época especial.</p>
                         </div>
                     </div>
+                </a>
 
+                <a href="{{ url_for('fotos_por_ano', ano=2003) }}" class="card-fotos-link">
                     <div class="card-fotos">
                         <div class="galeria-foto">
-                            <img src="{{ url_for('static', filename='assets/image/Galeria/galeria-card-4.JPG') }}"
+                            <img src="{{ url_for('static', filename='assets/image/Galeria/galeria-card-24.JPG') }}"
                                 alt="Foto de Riversul">
                         </div>
                         <div class="card-info">
@@ -359,10 +405,12 @@
                             <p>Uma coleção de registros que mantém vivas as memórias do passado.</p>
                         </div>
                     </div>
+                </a>
 
+                <a href="{{ url_for('fotos_por_ano', ano=2002) }}" class="card-fotos-link">
                     <div class="card-fotos">
                         <div class="galeria-foto">
-                            <img src="{{ url_for('static', filename='assets/image/Galeria/galeria-card-1.JPG') }}"
+                            <img src="{{ url_for('static', filename='assets/image/Galeria/galeria-card-25.JPG') }}"
                                 alt="Foto de Riversul">
                         </div>
                         <div class="card-info">
@@ -370,10 +418,12 @@
                             <p>Histórias antigas preservadas em fotografias para as próximas gerações.</p>
                         </div>
                     </div>
+                </a>
 
+                <a href="{{ url_for('fotos_por_ano', ano=2001) }}" class="card-fotos-link">
                     <div class="card-fotos">
                         <div class="galeria-foto">
-                            <img src="{{ url_for('static', filename='assets/image/Galeria/galeria-card-2.JPG') }}"
+                            <img src="{{ url_for('static', filename='assets/image/Galeria/galeria-card-26.JPG') }}"
                                 alt="Foto de Riversul">
                         </div>
                         <div class="card-info">
@@ -381,33 +431,34 @@
                             <p>Recordações de uma época guardadas através das lentes e da memória.</p>
                         </div>
                     </div>
+                </a>
 
+                <a href="{{ url_for('fotos_por_ano', ano=2000) }}" class="card-fotos-link">
                     <div class="card-fotos">
                         <div class="galeria-foto">
-                            <img src="{{ url_for('static', filename='assets/image/Galeria/galeria-card-3.JPG') }}"
+                            <img src="{{ url_for('static', filename='assets/image/Galeria/galeria-card-27.JPG') }}"
                                 alt="Foto de Riversul">
                         </div>
                         <div class="card-info">
                             <h2>Memórias de 2000</h2>
-                            <p>Um retrato do passado e das histórias que continuam fazendo parte da nossa
-                                memória.</p>
+                            <p>Um retrato do passado e das histórias que continuam fazendo parte da nossa memória.</p>
                         </div>
                     </div>
+                </a>
 
+                <a href="{{ url_for('fotos_por_ano', ano='outros') }}" class="card-fotos-link">
                     <div class="card-fotos">
                         <div class="galeria-foto">
-                            <img src="{{ url_for('static', filename='assets/image/Galeria/galeria-card-4.JPG') }}"
+                            <img src="{{ url_for('static', filename='assets/image/Galeria/galeria-card-28.JPG') }}"
                                 alt="Foto de Riversul">
                         </div>
                         <div class="card-info">
                             <h2>Memórias dos demais anos</h2>
-                            <p>Um retrato do passado e das histórias que continuam fazendo parte da nossa
-                                memória.</p>
+                            <p>Um retrato do passado e das histórias que continuam fazendo parte da nossa memória.</p>
                         </div>
-
                     </div>
+                </a>
 
-                </div>
 
 
                 <div class="ver-mais-galeria-container">
@@ -421,7 +472,7 @@
             </div>
         </section>
 
-        <section class="sobre" id="sobre">
+        <section class="sobre" id="sobre-projeto">
 
             <div class="sobre-container">
 
@@ -452,7 +503,7 @@
 
                     <div class="sobre-footer">
 
-                        <a href="#galeria" class="sobre-botao">
+                        <a href="{{ url_for('fotos_por_ano', ano='todos') }}" class="sobre-botao">
                             Explorar memórias
                             <span class="seta-explorar"><i class="fa-solid fa-right-long"></i></span>
                         </a>

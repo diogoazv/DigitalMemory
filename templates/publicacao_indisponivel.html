@@ -1,0 +1,29 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<section class="publicacao-indisponivel">
+
+    <div class="publicacao-conteudo">
+
+        <i class="fa-solid fa-camera"></i>
+
+        <h1>Em breve, novas memórias!</h1>
+
+        <p>
+            Estamos preparando um espaço para você compartilhar
+            suas fotografias e registrar momentos especiais
+            de Riversul.
+        </p>
+
+        <a href="{{ url_for('index') }}">
+            <i class="fa-solid fa-arrow-left"></i>
+            Voltar para o início
+        </a>
+
+    </div>
+
+</section>
+
+{% endblock %}

@@ -1,13 +1,33 @@
+
+# Ambiente virtual
 venv/
+.venv/
+
+# Python
 __pycache__/
-*.pyc
+*.py[cod]
+*$py.class
 
-database/*.db
-
+# Variaveis de ambiente e credenciais
 .env
 .env.*
+!.env.example
 
+# Banco de dados local
+database/*.db
+*.sqlite
+*.sqlite3
+
+# Arquivos do editor
 .vscode/
 
+# Uploads locais
 uploads/*
 !uploads/.gitkeep
+
+# Logs
+*.log
+
+# Arquivos temporarios
+.DS_Store
+Thumbs.db

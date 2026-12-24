@@ -8,6 +8,7 @@
     <title>Entrar | Memória Digital</title>
 
     <link rel="stylesheet" href="{{ url_for('static', filename='css/login-criarconta.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 </head>
 
 <body>
@@ -28,6 +29,23 @@
 
             </div>
 
+            {% with mensagens = get_flashed_messages(with_categories=true) %}
+            {% if mensagens %}
+            <div class="mensagens-flash">
+                {% for categoria, mensagem in mensagens %}
+                <div class="mensagem-flash {{ categoria }}">
+                    {% if categoria == "erro" %}
+                    <i class="fa-solid fa-circle-exclamation"></i>
+                    {% elif categoria == "sucesso" %}
+                    <i class="fa-solid fa-circle-check"></i>
+                    {% endif %}
+
+                    <span>{{ mensagem }}</span>
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+            {% endwith %}
 
             <form action="/login" method="POST" class="formulario">
 
@@ -70,6 +88,24 @@
         </section>
 
     </main>
+        <script>
+
+    // Faz as mensagens flash desaparecerem automaticamente
+    document.querySelectorAll(".mensagem-flash").forEach((mensagem) => {
+
+        setTimeout(() => {
+            mensagem.classList.add("saindo");
+
+            // Remove a mensagem depois da animação
+            setTimeout(() => {
+                mensagem.remove();
+            }, 400);
+
+        }, 4000);
+
+    });
+
+    </script>
 
 </body>
 

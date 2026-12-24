@@ -1,16 +1,23 @@
-from flask import Flask, render_template, request, session, redirect, url_for, send_from_directory
+from flask import Flask, render_template, request, session, redirect, url_for, send_from_directory, flash, send_file, abort
+from sqlalchemy.exc import IntegrityError
 from dotenv import load_dotenv
 from PIL import Image
 import os
 from models import db, Usuario, Foto
 import uuid
+import re
+from supabase_client import storage
+from io import BytesIO
 
+# Gera a URL publica de uma fotografia armazenada no Supabase
+def obter_url_foto(nome_arquivo):
+    return storage.get_public_url(nome_arquivo)
 
 # Formatos de imagem que o site aceita
 ALLOWED_EXTENSIONS = {"jpg", "jpeg", "png", "webp"}
 
 # Tamanho maximo que uma imagem pode ter: 5 MB
-MAX_FILE_SIZE = 5 * 1024 * 1024
+MAX_FILE_SIZE = 10 * 1024 * 1024
 
 # Carrega as informaçoes que estao no arquivo .env
 load_dotenv()
@@ -18,11 +25,12 @@ load_dotenv()
 # Cria a aplicaçao Flask
 app = Flask(__name__)
 
-# Configura a pasta onde as imagens enviadas pelos usuarios serao salvas
-app.config["UPLOAD_FOLDER"] = "uploads"
 
 # Chave usada pelo Flask para proteger a sessao do usuário
 app.secret_key = os.getenv("SECRET_KEY")
+
+# ID da conta autorizada a administrar as fotografias
+app.config["ADMIN_USER_ID"] = os.getenv("ADMIN_USER_ID")
 
 # Configura a conexao com o banco de dados PostgreSQL
 app.config["SQLALCHEMY_DATABASE_URI"] = os.getenv("DATABASE_URL")
@@ -40,17 +48,27 @@ def index():
     return render_template("index.html")
 
 
-# Pagina para visualizar as memorias de um ano
+
+# Pagina para visualizar as memorias de um ano ou todas as fotos
 @app.route("/fotos/<ano>")
 def fotos_por_ano(ano):
 
     # Inicia a consulta relacionando cada foto ao seu autor
-    consulta = db.session.query(Foto, Usuario.usuario).join(
+    consulta = db.session.query(
+        Foto,
+        Usuario.usuario,
+        Usuario.id
+    ).join(
         Usuario, Foto.usuario_id == Usuario.id
     )
 
+    # Verifica se o usuario deseja visualizar todas as fotos
+    if ano == "todos":
+
+        titulo_pagina = "Todas as memórias"
+
     # Verifica se o usuario escolheu anos desconhecidos
-    if ano == "outros":
+    elif ano == "outros":
 
         consulta = consulta.filter(Foto.ano.is_(None))
         titulo_pagina = "Memórias de outros anos"
@@ -70,134 +88,156 @@ def fotos_por_ano(ano):
     # Busca as fotos junto com o nome de cada autor
     fotos = consulta.order_by(Foto.id.desc()).all()
 
+    # Gera a URL publica de cada fotografia
+    fotos_com_url = [
+        (foto, usuario, usuario_id, obter_url_foto(foto.imagem))
+        for foto, usuario, usuario_id in fotos
+    ]
+
+    # Verifica se o usuario logado e administrador
+    eh_admin = (
+        "usuario_id" in session
+        and str(session["usuario_id"]) == app.config["ADMIN_USER_ID"]
+    )
+
     # Mostra as fotos encontradas na pagina
     return render_template(
         "fotos.html",
-        fotos=fotos,
-        titulo_pagina=titulo_pagina
+        fotos=fotos_com_url,
+        titulo_pagina=titulo_pagina,
+        eh_admin=eh_admin
     )
+
     
+
 
 # Pagina para publicar uma nova memoria
 @app.route("/publicar", methods=["GET", "POST"])
 def publicar():
 
-    # Verifica se o usuario está logado
+    # Verifica se o usuario esta logado
     if "usuario_id" not in session:
+        return redirect(url_for("login"))
 
-        return redirect(url_for("criar_conta"))
+    # Verifica se o usuario e o administrador
+    if str(session["usuario_id"]) != app.config["ADMIN_USER_ID"]:
+        return render_template("publicacao_indisponivel.html")
 
-
-    # Sa executa essa parte quando o formulario for enviado
+    # Verifica se o formulario foi enviado
     if request.method == "POST":
 
-        # Pega os dados enviados pelo formulario publicar.html
-        titulo = request.form.get("titulo")
+        # Recebe os dados do formulario
+        titulo = request.form.get("titulo", "").strip()
         ano = request.form.get("ano")
-        descricao = request.form.get("descricao")
+        descricao = request.form.get("descricao", "").strip()
         foto = request.files.get("foto")
-
 
         # Verifica se todos os campos foram preenchidos
         if not titulo or not ano or not descricao or not foto:
-            return "Todos os campos são obrigatórios!"
-
+            flash("Preencha todos os campos.", "erro")
+            return redirect(url_for("publicar"))
 
         # Verifica o tamanho do titulo
-        if len(titulo) > 100:
-            return "O título deve ter no máximo 100 caracteres!"
+        if len(titulo) > 50:
+            flash("O titulo deve ter no maximo 50 caracteres.", "erro")
+            return redirect(url_for("publicar"))
 
-
-        # Verifica o tamanho da descrição
+        # Verifica o tamanho da descricao
         if len(descricao) > 300:
-            return "A descrição deve ter no máximo 300 caracteres!"
+            flash("A descricao deve ter no maximo 300 caracteres.", "erro")
+            return redirect(url_for("publicar"))
+
+        # Verifica o formato da fotografia
+        extensao = foto.filename.rsplit(".", 1)[-1].lower()
+
+        if extensao not in {"jpg", "jpeg", "png", "webp"}:
+            flash("Formato de imagem nao permitido.", "erro")
+            return redirect(url_for("publicar"))
 
 
-        # Verifica se o ano e valido
-        # O campo pode receber um número ou "outros"
-        if ano == "outros":
-
-            # Se escolher "outros", salva None no lugar do ano
-            # O PostgreSQL vai armazenar esse valor como NULL
-            ano = None
-
-        else:
-
-            try:
-                ano = int(ano)
-
-            except ValueError:
-                return "Ano inválido!"
-
-
-        # Pega o nome original do arquivo enviado
-        nome_arquivo = foto.filename
-
-        # Pega a extensao do arquivo
-        extensao = nome_arquivo.rsplit(".", 1)[-1].lower()
-
-        # Verifica se a extensao esta entre os formatos permitidos
-        if extensao not in ALLOWED_EXTENSIONS:
-            return "Extensão de arquivo não permitida!"
-
-
-        # Vai ate o final do arquivo para descobrir o tamanho
+        # Verifica o tamanho da fotografia
         foto.seek(0, 2)
-
-        tamanho = foto.tell()
-
-
-        # Volta o arquivo para o começo
-        # Precisa disso porque ainda vai ler a imagem
+        tamanho_foto = foto.tell()
         foto.seek(0)
 
+        if tamanho_foto == 0:
+            flash("Selecione uma fotografia valida.", "erro")
+            return redirect(url_for("publicar"))
 
-        # Impede o envio de imagens maiores que 5 MB
-        if tamanho > MAX_FILE_SIZE:
-            return "A imagem deve ter no máximo 5 MB!"
+        if tamanho_foto > MAX_FILE_SIZE:
+            flash("A fotografia deve ter no maximo 10 MB.", "erro")
+            return redirect(url_for("publicar"))
 
-        # Tenta abrir o arquivo como uma imagem
+        # Valida a imagem utilizando o Pillow
         try:
-
             imagem = Image.open(foto)
-
-            # Confere se o arquivo realmente possui uma imagem valida
             imagem.verify()
-
-            # volta o arquivo para o começo novamente, porque a função verify() lê o arquivo inteiro
             foto.seek(0)
-
         except Exception:
-            return "Arquivo de imagem inválido!"
+            flash("O arquivo selecionado nao e uma imagem valida.", "erro")
+            return redirect(url_for("publicar"))
 
-        # Gera um nome unico para a imagem
+        # Converte o ano para o formato utilizado no banco
+        if ano == "outros":
+            ano = None
+        else:
+            try:
+                ano = int(ano)
+            except ValueError:
+                flash("Ano selecionado invalido.", "erro")
+                return redirect(url_for("publicar"))
+
+        # Gera um nome unico para a fotografia
         nome_seguro = f"{uuid.uuid4()}.{extensao}"
 
-        # Salva a imagem na pasta de uploads
-        foto.save(os.path.join(app.config["UPLOAD_FOLDER"], nome_seguro))
+        # Define o tipo de conteudo da imagem
+        tipos_imagem = {
+            "jpg": "image/jpeg",
+            "jpeg": "image/jpeg",
+            "png": "image/png",
+            "webp": "image/webp"
+        }
 
-        # Criar o registro da foto no banco de dados
-        nova_foto = Foto(
-            usuario_id=session["usuario_id"],
-            imagem=nome_seguro,
-            titulo=titulo,
-            ano=ano,
-            descricao=descricao
-        )
+        try:
+            # Envia a fotografia diretamente para o Supabase Storage
+            storage.upload(
+                nome_seguro,
+                foto.read(),
+                file_options={
+                    "content-type": tipos_imagem[extensao],
+                    "upsert": "false"
+                }
+            )
 
-        # Adiciona a foto ao banco de dados
-        db.session.add(nova_foto)
-        db.session.commit()
+            # Cria o registro da fotografia no banco de dados
+            nova_foto = Foto(
+                usuario_id=session["usuario_id"],
+                imagem=nome_seguro,
+                titulo=titulo,
+                ano=ano,
+                descricao=descricao
+            )
 
-        # Mostra os dados no terminal enquanto estamos testando
-        print(f"Título: {titulo}")
-        print(f"Ano: {ano}")
-        print(f"Descrição: {descricao}")
-        print(f"Foto: {foto}")
-        print(f"Nome seguro: {nome_seguro}")
+            db.session.add(nova_foto)
+            db.session.commit()
 
-    # Mostra a pagina de publicação
+        except Exception:
+            # Desfaz qualquer alteracao no banco
+            db.session.rollback()
+
+            # Remove a imagem do Storage caso tenha sido enviada
+            try:
+                storage.remove([nome_seguro])
+            except Exception:
+                pass
+
+            raise
+
+        flash("Memoria publicada com sucesso!", "sucesso")
+        return redirect(url_for("fotos_por_ano", ano="todos"))
+
     return render_template("publicar.html")
+
 
 
 # Pagina de login
@@ -208,7 +248,7 @@ def login():
     if request.method == "POST":
 
         # Pega os dados do usuario enviados pelo formulario
-        nome_usuario = request.form.get("usuario")
+        nome_usuario = request.form.get("usuario", "").strip()
         senha_usuario = request.form.get("senha")
 
         # Procura no banco um usuario com esse nome
@@ -219,14 +259,15 @@ def login():
 
             # Guarda o ID do usuario na sessao
             session["usuario_id"] = usuario.id
-            print("Login bem sucedido")
+            flash("Login bem sucedido.", "sucesso")
 
             return redirect(url_for("index"))
 
         else:
-            print("Erro!")
+            flash("Nome de usuário ou senha incorretos.", "erro")
 
     return render_template("login.html")
+
 
 # Pagina para criar uma nova conta
 @app.route("/criar-conta", methods=["GET", "POST"])
@@ -236,8 +277,47 @@ def criar_conta():
     if request.method == "POST":
 
         # Pega os dados enviados pelo formulario
-        nome_usuario = request.form.get("usuario")
-        senha_usuario = request.form.get("senha")
+        nome_usuario = request.form.get("usuario", "").strip()
+        senha_usuario = request.form.get("senha", "")
+
+        # Verifica se os campos foram preenchidos
+        if not nome_usuario or not senha_usuario:
+            flash("Preencha todos os campos.", "erro")
+            return redirect(url_for("criar_conta"))
+
+        # Verifica se o nome de usuario e valido
+        if len(nome_usuario) > 25:
+            flash("O nome de usuário deve ter no máximo 25 caracteres.", "erro")
+            return redirect(url_for("criar_conta"))
+
+        # Verifica se o nome de usuario tem pelo menos 3 caracteres
+        if len(nome_usuario) < 3:
+            flash("O nome de usuário precisa ter pelo menos 3 caracteres.", "erro")
+            return redirect(url_for("criar_conta"))
+
+        # Verifica se a senha e valida
+        if len(senha_usuario) < 8:
+            flash("A senha precisa ter pelo menos 8 caracteres.", "erro")
+            return redirect(url_for("criar_conta"))
+
+        # Verifica se a senha tem no máximo 50 caracteres
+        if len(senha_usuario) > 50:
+            flash("A senha deve ter no máximo 50 caracteres.", "erro")
+            return redirect(url_for("criar_conta"))
+
+        # Verifica se a senha tem pelo menos uma letra e um número
+        if not re.search(r"[a-zA-Z]", senha_usuario) or not re.search(r"[0-9]", senha_usuario):
+            flash("A senha precisa conter pelo menos uma letra e um número.", "erro")
+            return redirect(url_for("criar_conta"))
+
+        # Verifica se o nome de usuario ja esta cadastrado
+        usuario_existente = Usuario.query.filter(
+            db.func.lower(Usuario.usuario) == nome_usuario.lower()
+        ).first()
+
+        if usuario_existente:
+            flash("Esse nome de usuário já está em uso.", "erro")
+            return redirect(url_for("criar_conta"))
 
         # Cria um novo usuario
         novo_usuario = Usuario(usuario=nome_usuario)
@@ -245,11 +325,21 @@ def criar_conta():
         # Protege a senha antes de salvar no banco
         novo_usuario.definir_senha_hash(senha_usuario)
 
-        # Adiciona o usuario ao banco
-        db.session.add(novo_usuario)
-        db.session.commit()
+        try:
+            db.session.add(novo_usuario)
+            db.session.commit()
 
-        # Já deixa o usuario logado depois do cadastro
+        except IntegrityError:
+            db.session.rollback()
+            flash("Esse nome de usuário já está em uso.", "erro")
+            return redirect(url_for("criar_conta"))
+
+        except Exception:
+            db.session.rollback()
+            flash("Não foi possível criar sua conta. Tente novamente.", "erro")
+            return redirect(url_for("criar_conta"))
+
+        # Ja deixa o usuario logado depois do cadastro
         session["usuario_id"] = novo_usuario.id
 
         return redirect(url_for("index"))
@@ -267,18 +357,30 @@ def logout():
     return redirect(url_for("index"))
 
 
-@app.route("/uploads/<nome_arquivo>")
-def servir_upload(nome_arquivo):
+# Permite baixar uma fotografia armazenada no Supabase
+@app.route("/baixar-foto/<int:foto_id>")
+def baixar_foto(foto_id):
 
-    print("Tentando abrir:", nome_arquivo)
-    print("Pasta:", app.config["UPLOAD_FOLDER"])
+    # Verifica se o usuario esta logado
+    if "usuario_id" not in session:
+        return redirect(url_for("login"))
 
-    return send_from_directory(
-        app.config["UPLOAD_FOLDER"],
-        nome_arquivo
+    # Busca somente uma foto pertencente ao usuario logado
+    foto = Foto.query.filter_by(
+        id=foto_id,
+        usuario_id=session["usuario_id"]
+    ).first_or_404()
+
+    # Baixa a imagem diretamente do Supabase Storage
+    resposta = storage.download(foto.imagem)
+
+    # Envia a imagem como arquivo para download
+    return send_file(
+        BytesIO(resposta),
+        mimetype="application/octet-stream",
+        as_attachment=True,
+        download_name=foto.imagem
     )
-
-
 
 
 # Pagina onde o usuario poderá ver suas proprias fotos
@@ -288,11 +390,23 @@ def minha_galeria():
     if "usuario_id" not in session:
         return redirect(url_for("login"))
 
-    # Busca todas as fotos do usuario logado no banco de dados
-    fotos = Foto.query.filter_by(usuario_id=session["usuario_id"]).all()
+    # Busca as fotos do usuario no banco de dados
+    fotos = Foto.query.filter_by(
+        usuario_id=session["usuario_id"]
+    ).order_by(Foto.id.desc()).all()
 
-    # Renderiza a pagina minha_galeria.html passando as fotos do usuario
-    return render_template("minha_galeria.html", fotos=fotos)
+    # Gera a URL publica de cada fotografia no Supabase Storage
+    fotos_com_url = [
+        (foto, obter_url_foto(foto.imagem))
+        for foto in fotos
+    ]
+
+    return render_template(
+        "minha_galeria.html",
+        fotos=fotos_com_url
+    )
+    
+
 
 
 @app.route("/excluir_foto/<int:foto_id>", methods=["POST"])
@@ -302,25 +416,36 @@ def excluir_foto(foto_id):
     if "usuario_id" not in session:
         return redirect(url_for("login"))
 
-    # Busca a foto no banco de dados pelo ID e pelo ID do usuario logado
-    foto = Foto.query.filter_by(id=foto_id, usuario_id=session["usuario_id"]).first()
+    # Busca a fotografia pelo ID
+    foto = Foto.query.get_or_404(foto_id)
 
-    # Verifica se a foto existe e pertence ao usuario logado
-    if not foto:
-        return redirect(url_for("minha_galeria"))
+    # Verifica se o usuario e o administrador
+    eh_admin = (
+        str(session["usuario_id"]) == app.config["ADMIN_USER_ID"]
+    )
 
-    # Remove a foto do banco de dados
-    caminho = os.path.join(app.config["UPLOAD_FOLDER"], foto.imagem)
+    # Verifica se a fotografia pertence ao usuario logado
+    eh_dono = foto.usuario_id == session["usuario_id"]
 
-    # Verifica se o arquivo existe antes de tentar remove-lo
-    if os.path.exists(caminho):
-        os.remove(caminho)
+    # Impede a exclusao se nao for administrador nem dono da foto
+    if not eh_admin and not eh_dono:
+        abort(403)
 
-    # Remove a foto do banco de dados
-    db.session.delete(foto)
-    db.session.commit()
+    try:
+        # Remove a imagem do Supabase Storage
+        storage.remove([foto.imagem])
 
-    return redirect(url_for("minha_galeria"))
+        # Remove o registro da fotografia do PostgreSQL
+        db.session.delete(foto)
+        db.session.commit()
+
+    except Exception:
+        db.session.rollback()
+        raise
+
+    return redirect(request.referrer or url_for("minha_galeria"))
+
+
 
 
 

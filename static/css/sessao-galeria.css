@@ -471,3 +471,30 @@
 
 }
 
+
+
+/*Link que envolve o card inteiro */
+.card-fotos-link {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+    border-radius: 20px;
+}
+
+/* Mantem o tamanho original do card */
+.card-fotos-link .card-fotos {
+    width: 100%;
+}
+
+/*Remove o sublinhado do link e do titulo ao passar o mouse */
+.card-fotos-link:hover,
+.card-fotos-link:hover .card-info h2,
+.card-fotos-link:hover .card-info p {
+    text-decoration: none;
+}
+
+/*Acessibilidade pelo teclado */
+.card-fotos-link:focus-visible {
+    outline: 2px solid #171717;
+    outline-offset: 4px;
+}

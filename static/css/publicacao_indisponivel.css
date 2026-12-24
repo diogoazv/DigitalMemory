@@ -1,0 +1,103 @@
+
+/* Pagina de publicaçao indisponivel */
+
+.publicacao-indisponivel {
+    --publicacao-texto: #25251f;
+    --publicacao-suave: #77766f;
+    --publicacao-borda: #e8e6df;
+    --publicacao-fundo: #faf9f6;
+
+    width: min(1200px, 92%);
+    min-height: 430px;
+    margin: 0 auto;
+    padding: 46px 0 72px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--publicacao-texto);
+}
+
+/* Conteudo principal */
+
+.publicacao-conteudo {
+    width: 100%;
+    max-width: 732px;
+    padding: 55px 22px;
+    border: 1px solid var(--publicacao-borda);
+    text-align: center;
+}
+
+/* icone */
+.publicacao-conteudo > i {
+    color: #8b806b;
+    font-size: 34px;
+}
+/* Titulo */
+.publicacao-conteudo h1 {
+    margin: 18px 0 10px;
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: clamp(22px, 4vw, 30px);
+    font-weight: 500;
+    line-height: 1.3;
+    color: var(--publicacao-texto);
+}
+
+/* Descriçao */
+.publicacao-conteudo p {
+    max-width: 450px;
+    margin: 0 auto;
+    color: var(--publicacao-suave);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* Botao */
+.publicacao-conteudo a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    margin-top: 22px;
+    padding: 11px 16px;
+    background: #292923;
+    color: #fff;
+    font-size: 12px;
+    text-decoration: none;
+    transition: background 0.2s ease;
+}
+
+.publicacao-conteudo a:hover {
+    background: #4a493f;
+}
+
+/* Telas menores */
+
+@media (max-width: 650px) {
+    .publicacao-indisponivel {
+        width: 92%;
+        min-height: 380px;
+        padding-top: 30px;
+        padding-bottom: 48px;
+    }
+
+    .publicacao-conteudo {
+        padding: 45px 22px;
+    }
+
+    .publicacao-conteudo h1 {
+        font-size: clamp(22px, 6vw, 28px);
+    }
+
+    .publicacao-conteudo p {
+        font-size: 13px;
+        line-height: 1.75;
+    }
+}
+
+
+@media (max-width: 360px) {
+    .publicacao-conteudo {
+        padding: 38px 16px;
+    }
+}
+

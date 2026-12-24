@@ -150,3 +150,68 @@ body {
     }
 
 }
+
+
+
+
+
+/* Mensagens flash */
+.mensagens-flash {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.mensagem-flash {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 16px;
+    border-radius: 8px;
+    font-size: 14px;
+    line-height: 1.4;
+    animation: aparecerMensagem 0.3s ease;
+}
+
+.mensagem-flash i {
+    font-size: 17px;
+    flex-shrink: 0;
+}
+
+/* Mensagem de erro */
+.mensagem-flash.erro {
+    color: #a83232;
+    background-color: #fff0ef;
+    border: 1px solid #f2d0cd;
+}
+
+/* Mensagem de sucesso */
+.mensagem-flash.sucesso {
+    color: #286b43;
+    background-color: #edf8f0;
+    border: 1px solid #cce8d3;
+}
+
+/* Animaçao de entrada */
+@keyframes aparecerMensagem {
+    from {
+        opacity: 0;
+        transform: translateY(-6px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Animacao de saida das mensagens */
+.mensagem-flash {
+    transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.mensagem-flash.saindo {
+    opacity: 0;
+    transform: translateY(-6px);
+}

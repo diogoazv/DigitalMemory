@@ -126,12 +126,12 @@
     background: #f5f4f0;
 }
 
-/* Mantém a proporção original e não corta a fotografia */
+/* Mantém a proporção original e ocupa melhor o espaço do card */
 
 .foto-imagem img {
     display: block;
-    width: 90%;
-
+    width: 100%;
+    height: 260px;
     object-fit: cover;
     object-position: center;
 }
@@ -490,3 +490,49 @@
     }
 }
 
+/* Botao de excluir fotografia */
+
+.botao-excluir {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+
+    padding: 7px 11px;
+
+    border: 1px solid #e8e6df;
+    border-radius: 3px;
+
+    background: #fff;
+    color: #77766f;
+
+    font-family: inherit;
+    font-size: 10px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        color 0.2s ease,
+        border-color 0.2s ease,
+        background 0.2s ease;
+}
+
+.botao-excluir i {
+    font-size: 10px;
+}
+
+.botao-excluir:hover {
+    border-color: #d8aaa5;
+    background: #faf3f2;
+    color: #a33b32;
+}
+
+.botao-excluir:focus-visible {
+    outline: 2px solid #a33b32;
+    outline-offset: 3px;
+}
+
+.botao-excluir:active {
+    background: #f3e5e3;
+}

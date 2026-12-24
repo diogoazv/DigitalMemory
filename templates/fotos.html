@@ -1,4 +1,3 @@
-
 {% extends "base.html" %}
 
 {% block title %}{{ titulo_pagina }} - Digital Memory{% endblock %}
@@ -36,7 +35,9 @@
                     fotografias
                 {% endif %}
             </span>
+
             <span class="arquivo-linha"></span>
+
             <span>Memórias compartilhadas</span>
         </div>
 
@@ -46,23 +47,23 @@
 
         <section class="lista-fotos" aria-label="Fotografias publicadas">
 
-            {% for foto, autor in fotos %}
+            {% for foto, autor, usuario_id, url_foto in fotos %}
 
                 <article class="foto-item">
 
-                <button
-                    type="button"
-                    class="foto-imagem"
-                    data-lightbox-src="{{ url_for('servir_upload', nome_arquivo=foto.imagem) }}"
-                    data-lightbox-alt="{{ foto.titulo }}"
-                    aria-label="Ampliar fotografia: {{ foto.titulo }}"
-                >
-                    <img
-                        src="{{ url_for('servir_upload', nome_arquivo=foto.imagem) }}"
-                        alt=""
-                        loading="lazy"
+                    <button
+                        type="button"
+                        class="foto-imagem"
+                        data-lightbox-src="{{ url_foto }}"
+                        data-lightbox-alt="{{ foto.titulo }}"
+                        aria-label="Ampliar fotografia: {{ foto.titulo }}"
                     >
-                </button>
+                        <img
+                            src="{{ url_foto }}"
+                            alt=""
+                            loading="lazy"
+                        >
+                    </button>
 
                     <div class="foto-conteudo">
 
@@ -98,6 +99,19 @@
                             {% else %}
                                 <span class="foto-ano">Ano não informado</span>
                             {% endif %}
+
+                            {% if eh_admin or session.get('usuario_id') == usuario_id %}
+                                <form
+                                    action="{{ url_for('excluir_foto', foto_id=foto.id) }}"
+                                    method="POST"
+                                >
+                                    <button type="submit" class="botao-excluir">
+                                        <i class="fa-solid fa-trash"></i>
+                                        Excluir
+                                    </button>
+                                </form>
+                            {% endif %}
+
                         </div>
 
                     </div>
@@ -128,112 +142,36 @@
 
     {% endif %}
 
-    
-<div
-    class="foto-lightbox"
-    id="foto-lightbox"
-    aria-hidden="true"
-    hidden
->
     <div
-        class="foto-lightbox-conteudo"
-        role="dialog"
-        aria-modal="true"
-        aria-label="Fotografia ampliada"
+        class="foto-lightbox"
+        id="foto-lightbox"
+        aria-hidden="true"
+        hidden
     >
-        <button
-            type="button"
-            class="foto-lightbox-fechar"
-            aria-label="Fechar fotografia ampliada"
+        <div
+            class="foto-lightbox-conteudo"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Fotografia ampliada"
         >
-            <i class="fa-solid fa-xmark" aria-hidden="true"></i>
-        </button>
+            <button
+                type="button"
+                class="foto-lightbox-fechar"
+                aria-label="Fechar fotografia ampliada"
+            >
+                <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+            </button>
 
-        <img
-            class="foto-lightbox-imagem"
-            src=""
-            alt=""
-        >
+            <img
+                class="foto-lightbox-imagem"
+                src=""
+                alt=""
+            >
+        </div>
     </div>
-</div>
-
 
 </main>
 
-
-<script>
-    // Elementos da janela de fotografia ampliada
-    const lightbox = document.getElementById('foto-lightbox');
-    const lightboxImagem = document.querySelector('.foto-lightbox-imagem');
-    const botaoFechar = document.querySelector('.foto-lightbox-fechar');
-
-    // Guarda o botão da fotografia para devolver o foco ao fechar
-    let botaoFotografiaAnterior = null;
-
-    // Abre a fotografia selecionada
-    function abrirFotografia(botao) {
-        const caminhoImagem = botao.dataset.lightboxSrc;
-        const descricaoImagem = botao.dataset.lightboxAlt;
-
-        if (!caminhoImagem) {
-            return;
-        }
-
-        botaoFotografiaAnterior = botao;
-
-        lightboxImagem.src = caminhoImagem;
-        lightboxImagem.alt = descricaoImagem || 'Fotografia ampliada';
-
-        lightbox.hidden = false;
-        lightbox.setAttribute('aria-hidden', 'false');
-
-        // Impede que a página role enquanto a janela estiver aberta
-        document.body.style.overflow = 'hidden';
-
-        // Deixa o botão de fechar pronto para uso
-        botaoFechar.focus();
-    }
-
-    // Fecha a janela e limpa a imagem carregada
-    function fecharFotografia() {
-        lightbox.hidden = true;
-        lightbox.setAttribute('aria-hidden', 'true');
-
-        lightboxImagem.src = '';
-        lightboxImagem.alt = '';
-
-        document.body.style.overflow = '';
-
-        // Devolve o foco à fotografia que foi selecionada
-        if (botaoFotografiaAnterior) {
-            botaoFotografiaAnterior.focus();
-            botaoFotografiaAnterior = null;
-        }
-    }
-
-    // Adiciona o evento de clique a todas as fotografias
-    document.querySelectorAll('[data-lightbox-src]').forEach(function (botao) {
-        botao.addEventListener('click', function () {
-            abrirFotografia(botao);
-        });
-    });
-
-    // Fecha ao clicar no botão X
-    botaoFechar.addEventListener('click', fecharFotografia);
-
-    // Fecha ao clicar no fundo escuro, mas não na imagem
-    lightbox.addEventListener('click', function (evento) {
-        if (evento.target === lightbox) {
-            fecharFotografia();
-        }
-    });
-
-    // Fecha ao pressionar a tecla Esc
-    document.addEventListener('keydown', function (evento) {
-        if (evento.key === 'Escape' && !lightbox.hidden) {
-            fecharFotografia();
-        }
-    });
-</script>
+<script src="{{ url_for('static', filename='js/fotos.js') }}"></script>
 
 {% endblock %}
