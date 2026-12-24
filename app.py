@@ -450,9 +450,18 @@ def excluir_foto(foto_id):
 
 
 # Cria as tabelas no banco caso elas ainda nao existam
-with app.app_context():
-    db.create_all()
+# with app.app_context():
+#     db.create_all()
+
+# # Inicia o servidor Flask
+# if __name__ == "__main__":
+#     app.run(debug=True)
 
 # Inicia o servidor Flask
 if __name__ == "__main__":
+
+    # Cria as tabelas caso ainda nao existam
+    with app.app_context():
+        db.create_all()
+
     app.run(debug=True)
