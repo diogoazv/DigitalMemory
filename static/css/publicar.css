@@ -1,45 +1,44 @@
 .publicar-page {
-    width: min(100% - 50px, 1050px);
-    margin: 85px auto 120px;
+    width: min(100% - 37.5px, 787.5px);
+    margin: 63.75px auto 90px;
 }
-
 
 /* cabecalho */
 .publicar-header {
-    max-width: 760px;
-    margin-bottom: 75px;
+    max-width: 570px;
+    margin-bottom: 56.25px;
 }
 
 .publicar-label {
     display: flex;
     align-items: center;
-    gap: 8px;
-    margin-bottom: 30px;
+    gap: 6px;
+    margin-bottom: 22.5px;
     font-family: "Inter", sans-serif;
-    font-size: 9px;
+    font-size: 6.75px;
     font-weight: 700;
-    letter-spacing: 2px;
+    letter-spacing: 1.5px;
     color: #888;
 }
 
 .publicar-label i {
-    font-size: 11px;
+    font-size: 8.25px;
 }
 
 .publicar-header h1 {
     margin: 0;
     font-family: "Playfair Display", serif;
-    font-size: clamp(60px, 8vw, 100px);
+    font-size: clamp(45px, 6vw, 75px);
     font-weight: 400;
     line-height: 0.92;
-    letter-spacing: -4px;
+    letter-spacing: -3px;
 }
 
 .publicar-header p {
-    max-width: 520px;
-    margin: 32px 0 0;
+    max-width: 390px;
+    margin: 24px 0 0;
     font-family: "Inter", sans-serif;
-    font-size: 13px;
+    font-size: 9.75px;
     line-height: 1.8;
     color: #777;
 }
@@ -56,15 +55,15 @@
 /* upload */
 
 .foto-area {
-    margin-bottom: 55px;
+    margin-bottom: 41.25px;
 }
 
 .upload-box {
     position: relative;
     display: block;
     width: 100%;
-    height: 185px;
-    border: 1px solid #d8d8d8;
+    height: 138.75px;
+    border: 0.75px solid #d8d8d8;
     cursor: pointer;
     overflow: hidden;
     transition:
@@ -82,42 +81,42 @@
     height: 100%;
     display: flex;
     align-items: center;
-    padding: 0 35px;
+    padding: 0 26.25px;
     box-sizing: border-box;
 }
 
 .upload-icon {
-    width: 50px;
-    height: 50px;
+    width: 37.5px;
+    height: 37.5px;
     display: flex;
     align-items: center;
     justify-content: center;
-    margin-right: 20px;
-    border: 1px solid #111;
+    margin-right: 15px;
+    border: 0.75px solid #111;
 }
 
 .upload-icon i {
-    font-size: 17px;
+    font-size: 12.75px;
 }
 
 .upload-placeholder strong {
     display: block;
     font-family: "Playfair Display", serif;
-    font-size: 23px;
+    font-size: 17.25px;
     font-weight: 400;
 }
 
 .upload-placeholder span {
     display: block;
-    margin-top: 5px;
+    margin-top: 3.75px;
     font-family: "Inter", sans-serif;
-    font-size: 10px;
+    font-size: 7.5px;
     color: #999;
 }
 
 .upload-arrow {
     margin-left: auto;
-    font-size: 13px;
+    font-size: 9.75px;
     color: #888;
     transition: transform 0.25s ease;
 }
@@ -136,12 +135,12 @@
     height: 100%;
     align-items: center;
     box-sizing: border-box;
-    padding: 15px;
+    padding: 11.25px;
 }
 
 .foto-preview img {
-    width: 155px;
-    height: 155px;
+    width: 116.25px;
+    height: 116.25px;
     object-fit: cover;
     display: block;
 }
@@ -149,23 +148,23 @@
 .preview-info {
     display: flex;
     flex-direction: column;
-    margin-left: 25px;
+    margin-left: 18.75px;
 }
 
 .preview-info span {
     font-family: "Inter", sans-serif;
-    font-size: 11px;
+    font-size: 8.25px;
     font-weight: 600;
 }
 
 .preview-info span i {
-    margin-right: 6px;
+    margin-right: 4.5px;
 }
 
 .preview-info small {
-    margin-top: 8px;
+    margin-top: 6px;
     font-family: "Inter", sans-serif;
-    font-size: 10px;
+    font-size: 7.5px;
     color: #999;
 }
 
@@ -173,9 +172,9 @@
 /* informacoes */
 .informacoes {
     display: grid;
-    grid-template-columns: 1fr 230px;
-    column-gap: 45px;
-    row-gap: 38px;
+    grid-template-columns: 1fr 172.5px;
+    column-gap: 33.75px;
+    row-gap: 28.5px;
 }
 
 .campo {
@@ -189,12 +188,11 @@
 }
 
 .campo label {
-    margin-bottom: 12px;
-
+    margin-bottom: 9px;
     font-family: "Inter", sans-serif;
-    font-size: 9px;
+    font-size: 6.75px;
     font-weight: 700;
-    letter-spacing: 1.7px;
+    letter-spacing: 1.275px;
     color: #555;
 }
 
@@ -202,25 +200,25 @@
     position: relative;
     display: flex;
     align-items: center;
-    border-bottom: 1px solid #ccc;
+    border-bottom: 0.75px solid #ccc;
 }
 
-.campo-input > i {
-    margin-right: 12px;
-    font-size: 12px;
+.campo-input>i {
+    margin-right: 9px;
+    font-size: 9px;
     color: #999;
 }
 
 .campo input,
 .campo select {
     width: 100%;
-    height: 42px;
+    height: 31.5px;
     padding: 0;
     border: 0;
     outline: none;
     background: transparent;
     font-family: "Inter", sans-serif;
-    font-size: 13px;
+    font-size: 9.75px;
     color: #111;
 }
 
@@ -238,14 +236,14 @@
 .select-wrapper select {
     appearance: none;
     cursor: pointer;
-    padding-right: 25px;
+    padding-right: 18.75px;
 }
 
 .select-arrow {
     position: absolute;
     right: 0;
     margin: 0 !important;
-    font-size: 9px !important;
+    font-size: 6.75px !important;
     pointer-events: none;
 }
 
@@ -254,26 +252,26 @@
 .campo-textarea {
     display: flex;
     align-items: flex-start;
-    border-bottom: 1px solid #ccc;
+    border-bottom: 0.75px solid #ccc;
 }
 
-.campo-textarea > i {
-    margin-top: 14px;
-    margin-right: 12px;
-    font-size: 12px;
+.campo-textarea>i {
+    margin-top: 10.5px;
+    margin-right: 9px;
+    font-size: 9px;
     color: #999;
 }
 
 .campo textarea {
     width: 100%;
-    min-height: 110px;
-    padding: 12px 0;
+    min-height: 82.5px;
+    padding: 9px 0;
     border: 0;
     outline: none;
     resize: vertical;
     background: transparent;
     font-family: "Inter", sans-serif;
-    font-size: 13px;
+    font-size: 9.75px;
     line-height: 1.7;
 }
 
@@ -288,9 +286,9 @@
 
 .contador {
     align-self: flex-end;
-    margin-top: 7px;
+    margin-top: 5.25px;
     font-family: "Inter", sans-serif;
-    font-size: 9px;
+    font-size: 6.75px;
     color: #aaa;
 }
 
@@ -301,38 +299,38 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-top: 55px;
-    padding-top: 25px;
-    border-top: 1px solid #ddd;
+    margin-top: 41.25px;
+    padding-top: 18.75px;
+    border-top: 0.75px solid #ddd;
 }
 
 .aviso {
     display: flex;
     align-items: center;
-    gap: 9px;
-    max-width: 400px;
+    gap: 6.75px;
+    max-width: 340px;
     font-family: "Inter", sans-serif;
-    font-size: 9px;
+    font-size: 6.75px;
     line-height: 1.5;
     color: #999;
 }
 
 .aviso i {
-    font-size: 11px;
+    font-size: 8.25px;
 }
 
 .publicar-footer button {
     display: flex;
     align-items: center;
-    gap: 25px;
-    padding: 15px 19px;
-    border: 1px solid #111;
+    gap: 18.75px;
+    padding: 11.25px 14.25px;
+    border: 0.75px solid #111;
     background: #111;
     color: #fff;
     font-family: "Inter", sans-serif;
-    font-size: 9px;
+    font-size: 6.75px;
     font-weight: 700;
-    letter-spacing: 1.3px;
+    letter-spacing: 0.975px;
     cursor: pointer;
     transition: 0.25s ease;
 }
@@ -343,7 +341,7 @@
 }
 
 .publicar-footer button i {
-    font-size: 10px;
+    font-size: 7.5px;
     transition: transform 0.25s ease;
 }
 
@@ -351,6 +349,175 @@
     transform: translateX(4px);
 }
 
+/* NOTEBOOK */
+@media (min-width: 1025px) and (max-width: 1300px) {
+
+    .publicar-page {
+        width: min(100% - 34px, 700px);
+        margin: 55px auto 75px;
+    }
+
+    .publicar-header {
+        max-width: 510px;
+        margin-bottom: 48px;
+    }
+
+    .publicar-label {
+        gap: 5px;
+        margin-bottom: 19px;
+        font-size: 6.25px;
+    }
+
+    .publicar-label i {
+        font-size: 7.5px;
+    }
+
+    .publicar-header h1 {
+        font-size: clamp(40px, 5.5vw, 66px);
+        letter-spacing: -2.5px;
+    }
+
+    .publicar-header p {
+        max-width: 350px;
+        margin-top: 20px;
+        font-size: 9px;
+    }
+
+    .foto-area {
+        margin-bottom: 35px;
+    }
+
+    .upload-box {
+        height: 122px;
+    }
+
+    .upload-placeholder {
+        padding: 0 23px;
+    }
+
+    .upload-icon {
+        width: 33px;
+        height: 33px;
+        margin-right: 13px;
+    }
+
+    .upload-icon i {
+        font-size: 11px;
+    }
+
+    .upload-placeholder strong {
+        font-size: 15.5px;
+    }
+
+    .upload-placeholder span {
+        margin-top: 3px;
+        font-size: 7px;
+    }
+
+    .upload-arrow {
+        font-size: 9px;
+    }
+
+    .foto-preview {
+        padding: 10px;
+    }
+
+    .foto-preview img {
+        width: 102px;
+        height: 102px;
+    }
+
+    .preview-info {
+        margin-left: 16px;
+    }
+
+    .preview-info span {
+        font-size: 7.5px;
+    }
+
+    .preview-info span i {
+        margin-right: 4px;
+    }
+
+    .preview-info small {
+        margin-top: 5px;
+        font-size: 7px;
+    }
+
+    .informacoes {
+        grid-template-columns: 1fr 155px;
+        column-gap: 29px;
+        row-gap: 25px;
+    }
+
+    .campo label {
+        margin-bottom: 8px;
+        font-size: 6.25px;
+        letter-spacing: 1.1px;
+    }
+
+    .campo-input>i {
+        margin-right: 8px;
+        font-size: 8px;
+    }
+
+    .campo input,
+    .campo select {
+        height: 28px;
+        font-size: 9px;
+    }
+
+    .select-wrapper select {
+        padding-right: 16px;
+    }
+
+    .select-arrow {
+        font-size: 6px !important;
+    }
+
+    .campo-textarea>i {
+        margin-top: 9px;
+        margin-right: 8px;
+        font-size: 8px;
+    }
+
+    .campo textarea {
+        min-height: 73px;
+        padding: 8px 0;
+        font-size: 9px;
+    }
+
+    .contador {
+        margin-top: 4px;
+        font-size: 6.25px;
+    }
+
+    .publicar-footer {
+        margin-top: 35px;
+        padding-top: 16px;
+    }
+
+    .aviso {
+        gap: 6px;
+        max-width: 270px;
+        font-size: 6.25px;
+    }
+
+    .aviso i {
+        font-size: 7.5px;
+    }
+
+    .publicar-footer button {
+        gap: 16px;
+        padding: 10px 12px;
+        font-size: 6.25px;
+        letter-spacing: 0.85px;
+    }
+
+    .publicar-footer button i {
+        font-size: 7px;
+    }
+}
 
 /* RESPONSIVO */
 
@@ -366,17 +533,23 @@
         margin-bottom: 55px;
     }
 
+    .publicar-label {
+        gap: 5px;
+        margin-bottom: 19px;
+        font-size: 9.5px;
+    }
+
     .publicar-header h1 {
-        font-size: 55px;
+        font-size: clamp(40px, 8vw, 48px);
         letter-spacing: -2.5px;
     }
 
     .publicar-header p {
-        font-size: 12px;
+        font-size: 12.5px;
     }
 
     .upload-box {
-        height: 150px;
+        height: 130px;
     }
 
     .upload-placeholder {
@@ -384,17 +557,23 @@
     }
 
     .upload-icon {
-        width: 42px;
-        height: 42px;
+        width: 46px;
+        height: 46px;
         margin-right: 15px;
     }
 
+
     .upload-placeholder strong {
-        font-size: 18px;
+        font-size: 16px;
     }
 
     .upload-placeholder span {
-        font-size: 9px;
+        font-size: 10px;
+    }
+
+    .upload-arrow {
+        font-size: 11px;
+
     }
 
     .foto-preview {
@@ -402,12 +581,22 @@
     }
 
     .foto-preview img {
-        width: 125px;
-        height: 125px;
+        width: 115px;
+        height: 115px;
     }
 
     .preview-info {
         margin-left: 15px;
+    }
+
+
+    .preview-info span {
+        font-size: 12px;
+
+    }
+
+    .preview-info small {
+        font-size: 11px;
     }
 
     .informacoes {
@@ -416,40 +605,51 @@
         gap: 30px;
     }
 
+    .campo label {
+        font-size: 9.5px;
+    }
+
+    .campo-input>i {
+        font-size: 11px;
+    }
+
+    .campo input,
+    .campo select {
+        height: 40px;
+        font-size: 12.5px;
+    }
+
+    .campo-textarea>i {
+        font-size: 11px;
+        margin-top: 15px;
+    }
+
+    .campo textarea {
+        font-size: 12.5px;
+    }
+    .contador {
+        font-size: 10px;
+    }
+
     .publicar-footer {
         flex-direction: column;
         align-items: flex-start;
         gap: 25px;
     }
+    .aviso {
+        font-size: 11px;
+    }
+    .aviso i {
+        font-size: 11px;
+    }
 
     .publicar-footer button {
         width: 100%;
+        font-size: 12.5px;
+        padding: 17px;
         justify-content: center;
     }
-}
-
-
-@media (max-width: 450px) {
-
-    .publicar-header h1 {
-        font-size: 46px;
+    .publicar-footer button i {
+        font-size: 12px;
     }
-
-    .upload-placeholder strong {
-        font-size: 16px;
-    }
-
-    .upload-placeholder span {
-        display: none;
-    }
-
-    .upload-arrow {
-        display: none;
-    }
-
-    .foto-preview img {
-        width: 105px;
-        height: 105px;
-    }
-
 }

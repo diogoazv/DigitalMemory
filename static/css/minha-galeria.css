@@ -1,36 +1,36 @@
 .minha-galeria {
-    width: 86%;
-    max-width: 900px;
+    width: 92%;
+    max-width: 1050px;
     margin: 0 auto;
-    padding: 70px 0;
+    padding: 52.5px 0;
 }
 
 
 .minha-galeria-cabecalho {
-    margin-bottom: 40px;
+    margin-bottom: 30px;
 }
 
 .minha-galeria-cabecalho span {
     display: block;
-    margin-bottom: 8px;
-    font-size: 11px;
+    margin-bottom: 6px;
+    font-size: 8.25px;
     font-weight: 600;
-    letter-spacing: 2px;
+    letter-spacing: 1.5px;
     color: #888;
 }
 
 .minha-galeria-cabecalho h1 {
-    margin: 0 0 8px;
-    font-size: 42px;
+    margin: 0 0 6px;
+    font-size: 31.5px;
     font-weight: 500;
-    letter-spacing: -1px;
+    letter-spacing: -0.75px;
     color: #111;
 }
 
 .minha-galeria-cabecalho p {
     margin: 0;
-    max-width: 500px;
-    font-size: 14px;
+    max-width: 375px;
+    font-size: 10.5px;
     line-height: 1.5;
     color: #777;
 }
@@ -38,8 +38,8 @@
 
 .minha-galeria-grid {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 20px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
 }
 
 
@@ -76,16 +76,16 @@
 }
 
 .foto-card-conteudo {
-    padding: 17px 18px 18px;
+    padding: 12.75px 13.5px 13.5px;
 }
 
 
 .foto-card-conteudo h2 {
-    margin: 0 0 7px;
-    font-size: 19px;
+    margin: 0 0 5.25px;
+    font-size: 14.25px;
     font-weight: 600;
     line-height: 1.25;
-    letter-spacing: -0.2px;
+    letter-spacing: -0.15px;
     color: #111;
     display: -webkit-box;
     -webkit-box-orient: vertical;
@@ -97,7 +97,7 @@
 
 .foto-card-conteudo p {
     margin: 0;
-    font-size: 13px;
+    font-size: 9.75px;
     line-height: 1.45;
     color: #777;
     display: -webkit-box;
@@ -105,14 +105,14 @@
     -webkit-line-clamp: 3;
     line-clamp: 3;
     overflow: hidden;
-    min-height: 57px;
+    min-height: 42.75px;
 }
 
 
 .foto-card-acoes {
     display: flex;
-    gap: 8px;
-    margin-top: 15px;
+    gap: 6px;
+    margin-top: 11.25px;
 }
 
 .botao-download,
@@ -120,12 +120,12 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 7px;
-    min-height: 36px;
-    padding: 0 13px;
-    border: 1px solid #ddd;
+    gap: 5.25px;
+    min-height: 27px;
+    padding: 0 9.75px;
+    border: 0.75px solid #ddd;
     font-family: inherit;
-    font-size: 12px;
+    font-size: 9px;
     font-weight: 500;
     text-decoration: none;
     cursor: pointer;
@@ -157,34 +157,116 @@
 
 .botao-download i,
 .botao-excluir i {
-    font-size: 11px;
+    font-size: 8.25px;
 }
 
 
 .galeria-vazia {
-    padding: 65px 20px;
+    padding: 48.75px 15px;
     text-align: center;
-    border: 1px solid #e2e2e2;
+    border: 0.75px solid #e2e2e2;
 }
 
 .galeria-vazia i {
-    margin-bottom: 14px;
-    font-size: 26px;
+    margin-bottom: 10.5px;
+    font-size: 19.5px;
     color: #999;
 }
 
 .galeria-vazia h2 {
-    margin: 0 0 7px;
-    font-size: 22px;
+    margin: 0 0 5.25px;
+    font-size: 16.5px;
     font-weight: 500;
 }
 
 .galeria-vazia p {
     margin: 0;
-    font-size: 13px;
+    font-size: 9.75px;
     color: #777;
 }
 
+/* NOTEBOOK */
+@media (min-width: 1025px) and (max-width: 1300px) {
+
+    .minha-galeria {
+        max-width: 950px;
+        padding: 44px 0;
+    }
+
+    .minha-galeria-cabecalho {
+        margin-bottom: 26px;
+    }
+
+    .minha-galeria-cabecalho span {
+        margin-bottom: 5px;
+        font-size: 7.5px;
+    }
+
+    .minha-galeria-cabecalho h1 {
+        margin-bottom: 5px;
+        font-size: 28px;
+        letter-spacing: -0.6px;
+    }
+
+    .minha-galeria-cabecalho p {
+        max-width: 340px;
+        font-size: 9.5px;
+    }
+
+    .minha-galeria-grid {
+        gap: 13px;
+    }
+
+    .foto-card-conteudo {
+        padding: 11px 12px 12px;
+    }
+
+    .foto-card-conteudo h2 {
+        margin-bottom: 4.5px;
+        font-size: 13px;
+    }
+
+    .foto-card-conteudo p {
+        font-size: 9px;
+        min-height: 39px;
+    }
+
+    .foto-card-acoes {
+        gap: 5px;
+        margin-top: 10px;
+    }
+
+    .botao-download,
+    .botao-excluir {
+        gap: 4.5px;
+        min-height: 25px;
+        padding: 0 8px;
+        font-size: 8.5px;
+    }
+
+    .botao-download i,
+    .botao-excluir i {
+        font-size: 7.5px;
+    }
+
+    .galeria-vazia {
+        padding: 42px 13px;
+    }
+
+    .galeria-vazia i {
+        margin-bottom: 9px;
+        font-size: 18px;
+    }
+
+    .galeria-vazia h2 {
+        margin-bottom: 4.5px;
+        font-size: 15px;
+    }
+
+    .galeria-vazia p {
+        font-size: 9px;
+    }
+}
 
 /*NOTEBOOK / TABLET */
 

@@ -1,14 +1,14 @@
 .sobre {
-    padding: 30px 20px 60px;
+    padding: 22.5px 15px 45px;
     overflow: hidden;
 }
 
 .sobre-container {
-    width: min(1400px, 90%);
+    width: min(1050px, 90%);
     margin: auto;
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 100px;
+    gap: 75px;
     align-items: center;
 }
 
@@ -21,23 +21,23 @@
 .sobre-label {
     display: flex;
     align-items: center;
-    gap: 18px;
-    margin-bottom: 35px;
+    gap: 13.5px;
+    margin-bottom: 26.25px;
     color: #777;
-    font-size: 11px;
-    letter-spacing: 3px;
+    font-size: 8.25px;
+    letter-spacing: 2.25px;
 }
 
 .sobre-label span:first-child {
     font-family: monospace;
     color: #222;
-    font-size: 13px;
+    font-size: 9.75px;
 }
 
 .sobre-label::after {
     content: "";
-    width: 45px;
-    height: 1px;
+    width: 33.75px;
+    height: 0.75px;
     background: #c9c6c0;
 }
 
@@ -46,10 +46,10 @@
 .sobre-conteudo h2 {
     margin: 0;
     font-family: Georgia, "Times New Roman", serif;
-    font-size: clamp(50px, 6vw, 82px);
+    font-size: clamp(37.5px, 4.5vw, 61.5px);
     font-weight: 400;
     line-height: .92;
-    letter-spacing: -4px;
+    letter-spacing: -3px;
     color: #171717;
 }
 
@@ -61,20 +61,20 @@
 
 
 .sobre-intro {
-    max-width: 470px;
-    margin: 45px 0 18px;
+    max-width: 352.5px;
+    margin: 33.75px 0px 13.5px;
     font-family: Georgia, "Times New Roman", serif;
-    font-size: 22px;
+    font-size: 16.5px;
     line-height: 1.45;
     color: #333;
 }
 
 .sobre-texto {
-    max-width: 450px;
-    margin: 0;
-    font-size: 15px;
+    max-width: 337.5px;
+    font-size: 11.25px;
     line-height: 1.9;
-    color: #777;
+    color: rgb(119, 119, 119);
+    margin: 0px;
 }
 
 
@@ -83,25 +83,25 @@
 .sobre-footer {
     display: flex;
     align-items: center;
-    gap: 30px;
-    margin-top: 40px;
+    gap: 22.5px;
+    margin-top: 30px;
 }
 
 .sobre-botao {
     display: inline-flex;
     align-items: center;
-    gap: 25px;
-    padding: 15px 20px;
-    background: #171717;
-    color: #fff;
+    color: rgb(255, 255, 255);
+    font-size: 9.75px;
+    letter-spacing: 0.375px;
+    gap: 18.75px;
+    padding: 11.25px 15px;
+    background: rgb(23, 23, 23);
     text-decoration: none;
-    font-size: 13px;
-    letter-spacing: .5px;
-    transition: .3s ease;
+    transition: 0.3s;
 }
 
 .seta-explorar i {
-    font-size: 11px;
+    font-size: 8.25px;
     transform: rotate(320deg);
 
 }
@@ -109,16 +109,19 @@
 .sobre-botao span {
     transition: .3s ease;
 }
+
 .sobre-botao:hover {
     background: #333;
 }
+
 .sobre-botao:hover span {
     transform: translate(4px, -4px);
 }
+
 .sobre-localizacao {
     font-family: monospace;
-    font-size: 13px;
-    letter-spacing: 1px;
+    font-size: 9.75px;
+    letter-spacing: 0.75px;
     color: #999;
 }
 
@@ -127,7 +130,7 @@
 
 .sobre-imagens {
     position: relative;
-    height: 600px;
+    height: 450px;
 }
 
 
@@ -136,9 +139,9 @@
 .imagem-principal {
     position: absolute;
     top: 0;
-    right: 40px;
-    width: 380px;
-    height: 500px;
+    right: 30px;
+    width: 285px;
+    height: 375px;
     background: #ddd;
     z-index: 2;
 }
@@ -158,12 +161,12 @@
 
 .imagem-numero {
     position: absolute;
-    bottom: -25px;
-    left: 55px;
+    bottom: -18.75px;
+    left: 41.25px;
     color: #888;
     font-family: monospace;
-    font-size: 11px;
-    letter-spacing: 2px;
+    font-size: 8.25px;
+    letter-spacing: 1.5px;
 
 }
 
@@ -171,14 +174,14 @@
 /* img secundaria*/
 .imagem-secundaria {
     position: absolute;
-    bottom: 20px;
-    left: 10px;
-    width: 250px;
-    height: 310px;
+    bottom: 15px;
+    left: 7.5px;
+    width: 187.5px;
+    height: 232.5px;
     background: #ddd;
-    padding: 10px;
+    padding: 7.5px;
     z-index: 3;
-    box-shadow: 0 15px 40px rgba(0, 0, 0, .15);
+    box-shadow: 0 11.25px 30px rgba(0, 0, 0, .15);
 }
 
 .imagem-secundaria img {
@@ -195,27 +198,28 @@
 
 .imagem-secundaria span {
     position: absolute;
-    bottom: -25px;
-    left: 10px;
+    bottom: -18.75px;
+    left: 7.5px;
     color: #888;
     font-family: monospace;
-    font-size: 10px;
-    letter-spacing: 2px;
+    font-size: 7.5px;
+    letter-spacing: 1.5px;
 }
+
 
 
 /* detalhes*/
 .imagem-detalhe {
     position: absolute;
-    right: -5px;
-    bottom: 45px;
+    right: -3.75px;
+    bottom: 33.75px;
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 6px;
     color: #999;
     font-family: monospace;
-    font-size: 9px;
-    letter-spacing: 2px;
+    font-size: 6.75px;
+    letter-spacing: 1.5px;
     writing-mode: vertical-rl;
 }
 
@@ -224,39 +228,144 @@
 .sobre-imagens::before {
     content: "";
     position: absolute;
-    width: 420px;
-    height: 420px;
-    border: 1px solid #d2cec7;
+    width: 315px;
+    height: 315px;
+    border: 0.75px solid #d2cec7;
     border-radius: 50%;
-    top: 80px;
-    right: 10px;
+    top: 60px;
+    right: 7.5px;
 }
 
 .sobre-imagens::after {
     content: "ARCHIVE";
     position: absolute;
-    top: 35px;
+    top: 26.25px;
     left: 0;
     color: #d0ccc5;
     font-family: Georgia, serif;
-    font-size: 12px;
-    letter-spacing: 5px;
+    font-size: 9px;
+    letter-spacing: 3.75px;
     transform: rotate(-90deg);
 }
 
-
-/* Responsividade */
-@media (max-width: 950px) {
+/* NOTEBOOK */
+@media (min-width: 1025px) and (max-width: 1300px) {
 
     .sobre {
-        padding: 100px 0;
+        padding: 20px 13px 38px;
     }
+
     .sobre-container {
-        grid-template-columns: 1fr;
-        gap: 80px;
+        width: min(950px, 90%);
+        gap: 65px;
     }
+
+    .sobre-label {
+        gap: 11px;
+        margin-bottom: 22px;
+        font-size: 7.5px;
+    }
+
+    .sobre-label span:first-child {
+        font-size: 9px;
+    }
+
+    .sobre-label::after {
+        width: 30px;
+    }
+
+    .sobre-conteudo h2 {
+        font-size: clamp(34px, 4.2vw, 55px);
+        letter-spacing: -2.5px;
+    }
+
+    .sobre-intro {
+        max-width: 320px;
+        margin: 29px 0 12px;
+        font-size: 15px;
+    }
+
+    .sobre-texto {
+        max-width: 310px;
+        font-size: 10.5px;
+    }
+
+    .sobre-footer {
+        gap: 19px;
+        margin-top: 26px;
+    }
+
+    .sobre-botao {
+        font-size: 9px;
+        gap: 16px;
+        padding: 10px 13px;
+    }
+
+    .seta-explorar i {
+        font-size: 7.5px;
+    }
+
+    .sobre-localizacao {
+        font-size: 9px;
+    }
+
     .sobre-imagens {
-        max-width: 650px;
+        height: 410px;
+    }
+
+    .imagem-principal {
+        width: 260px;
+        height: 340px;
+    }
+
+    .imagem-numero {
+        bottom: -16px;
+        left: 37px;
+        font-size: 7.5px;
+    }
+
+    .imagem-secundaria {
+        width: 170px;
+        height: 210px;
+        padding: 7px;
+    }
+
+    .imagem-secundaria span {
+        bottom: -16px;
+        left: 7px;
+        font-size: 7px;
+    }
+
+    .imagem-detalhe {
+        font-size: 6px;
+    }
+
+    .sobre-imagens::before {
+        width: 285px;
+        height: 285px;
+        top: 55px;
+    }
+
+    .sobre-imagens::after {
+        top: 23px;
+        font-size: 8px;
+        letter-spacing: 3.3px;
+    }
+}
+
+/* Responsividade */
+@media (min-width: 651px) and (max-width: 1024px) {
+
+    .sobre {
+        padding: 55px 0;
+    }
+
+    .sobre-container {
+        gap: 45px;
+    }
+
+    .sobre-imagens {
+        max-width: 487px;
         width: 100%;
         margin: auto;
     }
@@ -267,14 +376,35 @@
 @media (max-width: 600px) {
 
     .sobre {
-        padding: 80px 0;
+        padding: 30px 0;
     }
+
+    .sobre-container {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
     .sobre-conteudo h2 {
-        font-size: 52px;
+        font-size: clamp(34px, 12vw, 47px);
         letter-spacing: -3px;
     }
+
+    .sobre-label span:first-child {
+        font-size: 11px;
+
+    }
+
     .sobre-intro {
-        font-size: 19px;
+        font-size: 17px;
+
+    }
+
+    .sobre-texto {
+        max-width: 337.5px;
+        font-size: 12px;
+        line-height: 1.9;
+        color: rgb(119, 119, 119);
+        margin: 0px;
     }
 
     .sobre-footer {
@@ -298,13 +428,147 @@
         width: 45%;
         height: 230px;
     }
+
     .imagem-detalhe {
         display: none;
     }
+
     .sobre-imagens::before {
         width: 300px;
         height: 300px;
         right: 0;
+    }
+
+    .sobre-botao {
+        font-size: 11px;
+        padding: 12.5px 16px;
+
+    }
+
+    .sobre-localizacao {
+        font-size: 11px;
+        letter-spacing: 0.75px;
+    }
+
+
+    /* area das imagens */
+
+    .sobre-imagens {
+        position: relative;
+        height: 450px;
+    }
+
+
+    /* img principal*/
+
+    .imagem-principal {
+        position: absolute;
+        top: 0;
+        width: 245px;
+        height: 375px;
+        background: #ddd;
+        z-index: 2;
+    }
+
+    .imagem-principal img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        filter: grayscale(100%);
+        transition: .5s ease;
+    }
+
+    .imagem-principal:hover img {
+        filter: grayscale(0%);
+        transform: scale(1.02);
+    }
+
+    .imagem-numero {
+        position: absolute;
+        bottom: -18.75px;
+        left: 55.25px;
+        color: #888;
+        font-family: monospace;
+        font-size: 9.25px;
+        letter-spacing: 1.5px;
+
+    }
+
+
+    /* img secundaria*/
+    .imagem-secundaria {
+        position: absolute;
+        bottom: 15px;
+        width: 155px;
+        height: 232.5px;
+        background: #ddd;
+        padding: 7.5px;
+        z-index: 3;
+        box-shadow: 0 11.25px 30px rgba(0, 0, 0, .15);
+    }
+
+    .imagem-secundaria img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        filter: grayscale(100%);
+        transition: .5s ease;
+    }
+
+    .imagem-secundaria:hover img {
+        filter: grayscale(0%);
+    }
+
+    .imagem-secundaria span {
+        position: absolute;
+        bottom: -18.75px;
+        left: 7.5px;
+        color: #888;
+        font-family: monospace;
+        font-size: 9.25px;
+        letter-spacing: 1.5px;
+    }
+
+
+
+    /* detalhes*/
+    .imagem-detalhe {
+        position: absolute;
+        right: -3.75px;
+        bottom: 20.75px;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        color: #999;
+        font-family: monospace;
+        font-size: 8px;
+        letter-spacing: 1.5px;
+        writing-mode: vertical-rl;
+    }
+
+
+
+    .sobre-imagens::before {
+        content: "";
+        position: absolute;
+        width: 315px;
+        height: 315px;
+        border: 0.75px solid #d2cec7;
+        border-radius: 50%;
+        top: 60px;
+        right: 7.5px;
+    }
+
+    .sobre-imagens::after {
+        content: "ARCHIVE";
+        position: absolute;
+        top: 26.25px;
+        left: 0;
+        color: #d0ccc5;
+        font-family: Georgia, serif;
+        font-size: 8px;
+        letter-spacing: 3.75px;
+        transform: rotate(-90deg);
     }
 
 }

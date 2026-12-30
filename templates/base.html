@@ -70,8 +70,8 @@
 
 
 
-                <li><a href="#" class="ativo">Início</a></li>
-                <li><a href="#galeria">Explorar</a></li>
+                <li><a href="{{ url_for('index') }}" class="ativo">Início</a></li>
+                <li><a href="{{ url_for('fotos_por_ano', ano='todos') }}">Explorar</a></li>
                 <li><a href="{{ url_for('publicar') }}">Publicar</a></li>
                 <li><a href="#footer">Sobre</a></li>
                 {% if session.get("usuario_id") %}
@@ -180,7 +180,7 @@
 
                         <div class="footer-navigation">
                             <a href="{{ url_for('index') }}">Início</a>
-                            <a href="#galeria">Explorar</a>
+                            <a href="{{ url_for('fotos_por_ano', ano='todos') }}">Explorar</a>
                             <a href="{{ url_for('publicar') }}">Publicar</a>
                             <a href="{{ url_for('index') }}#sobre-projeto">Sobre</a>
                         </div>
